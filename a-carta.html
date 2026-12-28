@@ -7,7 +7,7 @@
 <title>Clube do Livro por Nikolas Ferreira</title>
 <meta name="description" content="Protótipo de estudo. Versão A, A Carta: uma carta-convite que se abre e vira uma revista de leitura. Clube do Livro por Nikolas Ferreira.">
 <script>
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('movimento');
+  document.documentElement.classList.add('js', 'movimento');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +79,7 @@ em,i{font-style:italic}
 .topo::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(var(--papel) 0%, color-mix(in srgb,var(--papel) 82%,transparent) 55%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);transition:opacity .4s;pointer-events:none}
 .topo.escuro{color:var(--papel)}
 .topo.escuro::before{opacity:0}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:21px;font-style:italic;line-height:1}
+.marca{display:flex;align-items:center;min-height:44px;gap:12px;text-decoration:none;font-size:21px;font-style:italic;line-height:1}
 .marca-txt{display:flex;flex-direction:column;gap:4px}
 .marca .por{font:500 11px/1 var(--sans);font-style:normal;opacity:.72;letter-spacing:.01em}
 .mono{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid currentColor;border-radius:50%;font-style:italic;font-size:18px;line-height:1;padding-top:1px}
@@ -95,8 +95,8 @@ em,i{font-style:italic}
 main{position:relative;z-index:2;background:var(--papel);border-radius:0 0 clamp(24px,4vw,56px) clamp(24px,4vw,56px)}
 
 /* ============ I. Abertura: a carta ============ */
-.abertura{position:relative;height:100vh;overflow:hidden;color:var(--papel);
-  --ew:min(56vh, 92vw, 640px); --eh:calc(var(--ew) / 1.6);}
+.abertura{position:relative;height:100vh;height:100svh;overflow:hidden;color:var(--papel);
+  --ew:min(56vh, 92vw, 640px); --ew:min(56svh, 92vw, 640px); --eh:calc(var(--ew) / 1.6);}
 .mesa{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 46%, color-mix(in srgb,var(--tinta) 88%,#fff) 0%, var(--tinta) 42%, var(--escuro) 100%)}
 .mesa::after{content:"";position:absolute;inset:0;background:url("imagens/09_texturas/couro-marrom.jpg") center/cover;mix-blend-mode:soft-light;opacity:.55}
 .folha{position:absolute;inset:0;background:var(--papel)}
@@ -186,7 +186,7 @@ main{position:relative;z-index:2;background:var(--papel);border-radius:0 0 clamp
 .nota-obra{margin-top:28px;font:400 13px/1.55 var(--sans);color:var(--tinta-60);max-width:40em}
 
 /* ============ Interlúdio: o óculo ============ */
-.oculo{position:relative;height:100vh;overflow:hidden;background:var(--papel)}
+.oculo{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--papel)}
 .janela{position:absolute;inset:0;clip-path:circle(75% at 50% 50%)}
 .janela img{width:100%;height:100%;object-fit:cover;object-position:50% 48%}
 .oculo-veu{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%, color-mix(in srgb,var(--escuro) 35%,transparent), color-mix(in srgb,var(--escuro) 72%,transparent));opacity:1}
@@ -272,7 +272,7 @@ main{position:relative;z-index:2;background:var(--papel);border-radius:0 0 clamp
 
 /* ============ V. O ritual ============ */
 .ritual{padding:0}
-.ritual-palco{position:relative;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--topo) + 2vh) var(--margem) 4vh;max-width:1440px;margin:0 auto}
+.ritual-palco{position:relative;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--topo) + 2vh) var(--margem) 4vh;max-width:1440px;margin:0 auto}
 .ritual-cab .titulo{max-width:14em}
 .contador{display:flex;align-items:baseline;gap:clamp(10px,1.4vw,22px);margin:clamp(20px,5vh,56px) 0 clamp(14px,3vh,28px);font-variant-numeric:lining-nums tabular-nums}
 .contador .pref,.contador .suf{font:500 clamp(13px,1vw,15px)/1 var(--sans);color:var(--tinta-60)}
@@ -358,7 +358,7 @@ main{position:relative;z-index:2;background:var(--papel);border-radius:0 0 clamp
 .faq .resp p{padding:0 56px 26px 0;color:var(--tinta-80);max-width:36em}
 
 /* ============ Rodapé: cortina ============ */
-.rodape{position:sticky;bottom:0;z-index:1;min-height:100vh;background:var(--escuro);color:var(--papel);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.rodape{position:sticky;bottom:0;z-index:1;min-height:100vh;min-height:100svh;background:var(--escuro);color:var(--papel);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .rodape::before{content:"";position:absolute;inset:0;background:url("imagens/09_texturas/marmore-preto-veios.jpg") center/cover;mix-blend-mode:soft-light;opacity:.45}
 .rodape-dentro{position:relative;padding:calc(var(--topo) + 6vh) var(--margem) 32px;max-width:1440px;margin:0 auto;width:100%}
 .rodape h2{font-size:clamp(64px,12vw,200px);line-height:.9;letter-spacing:-.03em;font-style:italic}
@@ -456,6 +456,13 @@ main{position:relative;z-index:2;background:var(--papel);border-radius:0 0 clamp
 .rodape h2 em{color:var(--metal)}
 .lema{margin-top:clamp(40px,8vh,84px);display:flex;flex-direction:column;gap:6px;font:500 clamp(13px,1vw,15px)/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--metal)}
 
+/* cortina só quando o rodapé cabe na tela; sem JS ou em tela baixa, ele rola normalmente */
+html:not(.movimento) .rodape,.rodape.solto{position:relative}
+/* sem JS: cabeçalho legível e sem controles que dependem de script */
+html:not(.js) .topo.escuro{color:var(--tinta)}
+html:not(.js) .topo.escuro::before{opacity:1}
+html:not(.js) .dobra-acao,html:not(.js) .h-linha,html:not(.js) .ajustar{display:none}
+
 /* ============ Painel de ensaio ============ */
 .ajustar{position:fixed;right:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--papel) 90%,transparent);color:var(--tinta);border:1px solid var(--regra);border-radius:999px;padding:9px 14px 9px 11px;font:500 12.5px/1 var(--sans);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px -12px rgba(0,0,0,.4)}
 .ajustar .pontos{display:flex}
@@ -543,9 +550,46 @@ main{position:relative;z-index:2;background:var(--papel);border-radius:0 0 clamp
   .ajustar{right:12px;bottom:12px}
 }
 @media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:smooth}
   .dica::after{animation:none}
-  *{transition-duration:.01ms!important}
+  *{transition-duration:.15s!important;transition-property:opacity,background-color,color,border-color!important}
+}
+/* celular: toque de 44px, telas presas que cabem em 667 */
+@media (max-width: 860px){
+  .abertura{--ew:min(50vh, 90vw); --ew:min(50svh, 90vw)}
+  .topo .btn-topo{min-height:44px;display:inline-flex;align-items:center;padding:0 18px}
+  .carta-inf .botao,.hoje button,.botao{min-height:44px}
+  .creditos summary{min-height:44px;display:flex;align-items:center}
+  .ajustar{width:44px;height:44px;padding:0;justify-content:center;right:10px;bottom:10px;opacity:.9}
+  .ajustar .ajustar-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ajustar .pontos{margin-left:3px}
+  .painel{bottom:62px}
+  .painel .p-opcoes button,.painel .p-baixar,.painel .p-fechar{min-height:44px}
+  .painel input[type=text]{min-height:44px}
+  .topo.escuro::before{opacity:1;background:linear-gradient(var(--escuro) 0%, color-mix(in srgb,var(--escuro) 82%,transparent) 55%, transparent)}
+  .pular{min-height:44px;display:inline-flex;align-items:center}
+  .amostra.recolhida{margin-bottom:calc(-1 * var(--alt2) + 18px)}
+  .objetos{height:380px;margin-top:28px}
+  .obj-moeda{width:92px;left:8%;top:10%}
+  .obj-marcador{width:30px;height:160px;right:14%;top:2%}
+  .obj-medalha{width:112px;right:5%;top:56%}
+  .obj-lacre{width:62px;left:24%;top:64%}
+  .objetos > .tag-extra{top:0;right:var(--margem)}
+  .rodape h2{font-size:clamp(34px,9.6vw,44px)}
+  .rodape .r-sub{font-size:19px}
+  .rodape-base{margin-top:44px}
+  .lema{margin-top:36px}
+  .ritual-palco{justify-content:center;padding-bottom:3svh}
+}
+@media (max-width: 860px) and (max-height: 720px){
+  .ritual-palco .titulo{font-size:34px}
+  .ritual-palco .romano{margin-bottom:14px}
+  .contador{margin:14px 0 8px}
+  .contador .num{font-size:96px}
+  .regua{height:44px}
+  .lupa{height:30px}
+  .finais li{height:38px}
+  .etiqueta{margin-top:26px;font-size:24px}
+  .oculo-texto h2{font-size:38px}
 }
 </style>
 </head>
@@ -950,7 +994,7 @@ main{position:relative;z-index:2;background:var(--papel);border-radius:0 0 clamp
 </footer>
 
 <!-- Painel de ensaio -->
-<button class="ajustar" id="ajustar" aria-expanded="false" aria-controls="painel"><span class="pontos" aria-hidden="true"><b style="background:var(--papel)"></b><b style="background:var(--tinta)"></b><b style="background:var(--destaque)"></b><b style="background:var(--metal)"></b></span>Ajustar</button>
+<button class="ajustar" id="ajustar" aria-label="Ajustar" aria-expanded="false" aria-controls="painel"><span class="pontos" aria-hidden="true"><b style="background:var(--papel)"></b><b style="background:var(--tinta)"></b><b style="background:var(--destaque)"></b><b style="background:var(--metal)"></b></span><span class="ajustar-txt">Ajustar</span></button>
 <div class="painel" id="painel" role="dialog" aria-label="Painel de ensaio" hidden>
   <h2>Painel de ensaio</h2>
   <p class="p-sub">As mudanças valem só nesta janela, até você baixar uma cópia.</p>
@@ -1098,13 +1142,20 @@ function definirDobra(aberta, instantaneo) {
   abrirDobra.textContent = aberta ? 'Dobrar de novo' : 'Abrir a segunda dobra';
   dobra2.setAttribute('aria-hidden', !aberta);
   dobra2.classList.toggle('fechada', !aberta);
-  $('#amostra').classList.toggle('fechada', !aberta);
+  const amostra = $('#amostra');
+  amostra.classList.toggle('fechada', !aberta);
+  // no celular, o espaço da segunda dobra só existe quando ela está aberta
+  const recolher = on => { amostra.classList.toggle('recolhida', on); if (!instantaneo && window.ScrollTrigger) ScrollTrigger.refresh(); };
+  if (aberta) recolher(false);
   if (temGSAP && !instantaneo && !reduzido) {
-    gsap.to(dobra2, { rotationX: aberta ? 0 : -179, duration: aberta ? 1.1 : .8, ease: aberta ? 'power3.inOut' : 'power2.inOut' });
+    gsap.to(dobra2, { rotationX: aberta ? 0 : -179, duration: aberta ? 1.1 : .8, ease: aberta ? 'power3.inOut' : 'power2.inOut', onComplete: () => { if (!aberta) recolher(true); } });
   } else if (temGSAP) {
     gsap.set(dobra2, { rotationX: aberta ? 0 : -179 });
+    if (aberta && !instantaneo) gsap.fromTo('.p2-frente', { opacity: 0 }, { opacity: 1, duration: .25 });
+    if (!aberta) recolher(true);
   } else {
     dobra2.style.transform = aberta ? 'rotateX(0deg)' : 'rotateX(-179deg)';
+    if (!aberta) recolher(true);
   }
 }
 definirDobra(false, true);
@@ -1141,10 +1192,23 @@ function escolher(chave) {
   };
   if (temGSAP && !reduzido) {
     gsap.to(resultado, { autoAlpha: 0, filter: 'blur(6px)', y: 8, duration: .25, ease: 'power2.in', onComplete: () => { montar(); gsap.to(resultado, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: .6, ease: 'power3.out' }); } });
+  } else if (temGSAP) {
+    gsap.to(resultado, { autoAlpha: 0, duration: .12, onComplete: () => { montar(); gsap.to(resultado, { autoAlpha: 1, duration: .2 }); } });
   } else montar();
 }
 grade.addEventListener('click', e => { const b = e.target.closest('[data-escolha]'); if (b) escolher(b.dataset.escolha); });
 resultado.addEventListener('click', e => { const b = e.target.closest('[data-trocar]'); if (b) escolher(b.dataset.trocar); });
+
+// Rodapé: cortina só se couber na altura da tela (iPhone com barras, telas baixas)
+const rodape = $('#rodape');
+function ajustarRodape() {
+  rodape.classList.remove('solto');
+  const solto = $('.rodape-dentro', rodape).offsetHeight > window.innerHeight - 8;
+  rodape.classList.toggle('solto', solto);
+}
+ajustarRodape();
+window.addEventListener('resize', () => { ajustarRodape(); });
+document.fonts && document.fonts.ready.then(ajustarRodape);
 
 // Perguntas: acordeão com altura animada
 $$('.faq details').forEach(d => {
@@ -1191,16 +1255,9 @@ function iniciarMovimento() {
 
   };
 
-  if (reduzido) {
-    // Versão estática: estados finais, sem rolagem suavizada nem capítulos presos
-    sobreAbertura = false; corTopo();
-    gatilhosTopo();
-    return;
-  }
-
-  // Rolagem suavizada
+  // Rolagem suavizada só sem "Reduzir movimento"; no modo suave a rolagem é a nativa
   let lenis = null;
-  if (typeof window.Lenis !== 'undefined') {
+  if (!reduzido && typeof window.Lenis !== 'undefined') {
     lenis = new Lenis({ lerp: 0.1 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -1213,18 +1270,20 @@ function iniciarMovimento() {
     if (alvo === null) return;
     e.preventDefault();
     if (lenis) lenis.scrollTo(alvo, { duration: 1.4 });
-    else if (alvo === 0) window.scrollTo(0, 0); else alvo.scrollIntoView({ behavior: 'smooth' });
+    else if (alvo === 0) window.scrollTo({ top: 0, behavior: reduzido ? 'auto' : 'smooth' }); else alvo.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth' });
   });
 
   $$('.linhas').forEach(el => LINHAS.push({ el, orig: el.innerHTML, feito: false }));
-  const esconder = reg => gsap.set(reg.linhas, { autoAlpha: 0, y: 32, filter: 'blur(10px)' });
+  const esconder = reg => gsap.set(reg.linhas, reduzido ? { autoAlpha: 0 } : { autoAlpha: 0, y: 32, filter: 'blur(10px)' });
   const redividir = () => LINHAS.forEach(reg => { if (!reg.feito && !reg.iniciado && reg.linhas && !reg.el.closest('.oculo')) { dividir(reg); esconder(reg); } });
   window.__aoMudarLayout = () => { redividir(); ScrollTrigger.refresh(); };
   let tRes; window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(redividir, 200); });
 
   const mm = gsap.matchMedia();
-  mm.add({ desk: '(min-width: 861px)', mob: '(max-width: 860px)' }, ctx => {
-    const { desk } = ctx.conditions;
+  mm.add({ desk: '(min-width: 861px)', mob: '(max-width: 860px)', suave: '(prefers-reduced-motion: reduce)' }, ctx => {
+    const { desk, suave } = ctx.conditions;
+    const SCRUB = suave ? true : 1;          // no modo suave, a cena acompanha o dedo sem inércia
+    const deco = fn => { if (!suave) fn(); }; // decorativo: só sem "Reduzir movimento"
 
     /* ===== I. A carta abre e vira a página (M04 adaptado) ===== */
     const ab = $('.abertura'), env = $('.env'), carta = $('.carta');
@@ -1254,7 +1313,7 @@ function iniciarMovimento() {
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: ab, start: 'top top', end: desk ? '+=330%' : '+=250%', pin: true, scrub: 1, invalidateOnRefresh: true,
+        trigger: ab, start: 'top top', end: desk ? '+=330%' : '+=250%', pin: true, scrub: SCRUB, invalidateOnRefresh: true,
         onUpdate: s => { const v = s.progress < 0.84; if (v !== sobreAbertura) { sobreAbertura = v; corTopo(); } },
         onLeave: () => { sobreAbertura = false; corTopo(); },
         onRefresh: s => { if (s.progress === 0) gsap.set(folha, { clipPath: insetCarta() }); }
@@ -1263,8 +1322,8 @@ function iniciarMovimento() {
     tl.fromTo(dica, { autoAlpha: 1 }, { autoAlpha: 0, duration: .3 }, 0)
       .fromTo(lE, { x: 0, y: 0, rotation: 0, autoAlpha: 1 }, { x: -5, rotation: -4, duration: .15 }, 0.1)
       .fromTo(lD, { x: 0, y: 0, rotation: 0, autoAlpha: 1 }, { x: 5, rotation: 5, duration: .15 }, 0.1)
-      .to(lE, { x: -70, y: () => env.offsetHeight * .55, rotation: -42, autoAlpha: 0, duration: .5, ease: 'power2.in' }, 0.27)
-      .to(lD, { x: 80, y: () => env.offsetHeight * .62, rotation: 48, autoAlpha: 0, duration: .5, ease: 'power2.in' }, 0.31)
+      .to(lE, suave ? { x: -12, autoAlpha: 0, duration: .5 } : { x: -70, y: () => env.offsetHeight * .55, rotation: -42, autoAlpha: 0, duration: .5, ease: 'power2.in' }, 0.27)
+      .to(lD, suave ? { x: 12, autoAlpha: 0, duration: .5 } : { x: 80, y: () => env.offsetHeight * .62, rotation: 48, autoAlpha: 0, duration: .5, ease: 'power2.in' }, 0.31)
       .fromTo(aba, { rotationX: 0 }, { rotationX: 180, duration: .9, ease: 'power2.inOut' }, 0.62)
       .set(aba, { zIndex: 1 }, 1.07)
       .fromTo(carta, { y: 0 }, { y: () => -env.offsetHeight * .95, duration: .9, ease: 'power1.inOut' }, 1.5)
@@ -1278,42 +1337,42 @@ function iniciarMovimento() {
       .fromTo(vincos, { opacity: 1 }, { opacity: 0, duration: .6 }, 4.6)
       .fromTo(margens, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .5, stagger: .12 }, 5.05)
       .to({}, { duration: .45 });
-    gsap.to('.abertura .palco', { opacity: 1, duration: .9, ease: 'power2.out', delay: .1 });
+    gsap.to('.abertura .palco', { opacity: 1, duration: suave ? .3 : .9, ease: 'power2.out', delay: .1 });
 
     /* ===== II e III. Arcos que se abrem (M14 em arco) ===== */
     const arcoCasas = $('.arco-casas');
     gsap.fromTo(arcoCasas, { clipPath: 'inset(46% 24% 0% 24% round 9999px 9999px 0px 0px)' },
       { clipPath: 'inset(0% 0% 0% 0% round 9999px 9999px 0px 0px)', ease: 'none',
-        scrollTrigger: { trigger: arcoCasas, start: 'top 92%', end: desk ? 'center 55%' : 'center 60%', scrub: 1 } });
-    gsap.fromTo('.arco-casas img', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.casas', start: 'top bottom', end: 'bottom top', scrub: true } });
+        scrollTrigger: { trigger: arcoCasas, start: 'top 92%', end: desk ? 'center 55%' : 'center 60%', scrub: SCRUB } });
+    deco(() => gsap.fromTo('.arco-casas img', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.casas', start: 'top bottom', end: 'bottom top', scrub: true } }));
     const arco = $('.obra .arco'), arcoImg = $('.obra .arco img');
     gsap.fromTo(arco, { clipPath: 'inset(46% 24% 0% 24% round 9999px 9999px 0px 0px)' },
       { clipPath: 'inset(0% 0% 0% 0% round 9999px 9999px 0px 0px)', ease: 'none',
-        scrollTrigger: { trigger: desk ? '.obra' : arco, start: desk ? 'top 75%' : 'top 92%', end: desk ? 'top top' : 'center 55%', scrub: 1 } });
-    gsap.fromTo(arcoImg, { scale: 1.32 }, { scale: 1, ease: 'none',
-      scrollTrigger: { trigger: '.obra', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.obra-fig .legenda', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, ease: 'none',
+        scrollTrigger: { trigger: desk ? '.obra' : arco, start: desk ? 'top 75%' : 'top 92%', end: desk ? 'top top' : 'center 55%', scrub: SCRUB } });
+    deco(() => gsap.fromTo(arcoImg, { scale: 1.32 }, { scale: 1, ease: 'none',
+      scrollTrigger: { trigger: '.obra', start: 'top bottom', end: 'bottom top', scrub: true } }));
+    gsap.fromTo('.obra-fig .legenda', { autoAlpha: 0, y: suave ? 0 : 12 }, { autoAlpha: 1, y: 0, ease: 'none',
       scrollTrigger: { trigger: desk ? '.obra' : arco, start: desk ? 'top 20%' : 'center 60%', end: desk ? 'top -5%' : 'bottom 70%', scrub: true } });
-    gsap.fromTo('.pilar', { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, ease: 'none', stagger: .25,
+    gsap.fromTo('.pilar', { autoAlpha: 0, y: suave ? 0 : 26 }, { autoAlpha: 1, y: 0, ease: 'none', stagger: .25,
       scrollTrigger: { trigger: '.pilares', start: 'top 85%', end: 'bottom 70%', scrub: true } });
 
     /* ===== Interlúdio: o óculo se abre como janela (M14) ===== */
     const oc = LINHAS.find(r => r.el.closest('.oculo'));
     dividir(oc);
-    gsap.set(oc.linhas, { autoAlpha: 0, y: 32, filter: 'blur(10px)' });
+    gsap.set(oc.linhas, suave ? { autoAlpha: 0 } : { autoAlpha: 0, y: 32, filter: 'blur(10px)' });
     gsap.set('.oculo-texto p, .oculo-legenda', { autoAlpha: 0, y: 14 });
     gsap.set('.oculo-veu', { opacity: 0 });
     gsap.set('.janela', { clipPath: 'circle(11% at 50% 50%)' });
-    const tlo = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.oculo', start: 'top top', end: desk ? '+=170%' : '+=140%', pin: true, scrub: 1 } });
+    const tlo = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.oculo', start: 'top top', end: desk ? '+=170%' : '+=140%', pin: true, scrub: SCRUB } });
     tlo.fromTo('.janela', { clipPath: 'circle(11% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)', duration: 1, ease: 'power1.inOut' }, 0)
-      .fromTo('.janela img', { scale: 1.3, rotation: -8 }, { scale: 1, rotation: 0, duration: 1.2, ease: 'power1.inOut' }, 0)
+      .fromTo('.janela img', suave ? { scale: 1, rotation: 0 } : { scale: 1.3, rotation: -8 }, { scale: 1, rotation: 0, duration: 1.2, ease: 'power1.inOut' }, 0)
       .fromTo('.oculo-veu', { opacity: 0 }, { opacity: 1, duration: .45 }, .65)
-      .fromTo(oc.linhas, { autoAlpha: 0, y: 32, filter: 'blur(10px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .35, stagger: .1, ease: 'power2.out' }, .85)
+      .fromTo(oc.linhas, suave ? { autoAlpha: 0 } : { autoAlpha: 0, y: 32, filter: 'blur(10px)' }, suave ? { autoAlpha: 1, duration: .35, stagger: .1 } : { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .35, stagger: .1, ease: 'power2.out' }, .85)
       .fromTo('.oculo-texto p, .oculo-legenda', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .3 }, 1.15)
       .to({}, { duration: .3 });
 
     /* ===== V. Temporada: as capas giram e assentam ===== */
-    $$('.mes .livro').forEach((l, i) => {
+    if (!suave) $$('.mes .livro').forEach((l, i) => {
       gsap.fromTo(l, { rotationY: -40, y: 40 }, { rotationY: -14, y: 0, ease: 'none',
         scrollTrigger: { trigger: l.closest('.mes'), start: `top ${96 - (desk ? i * 4 : 0)}%`, end: 'top 45%', scrub: true } });
     });
@@ -1323,9 +1382,9 @@ function iniciarMovimento() {
     if (!p1.dataset.dividida) { p1.innerHTML = p1.textContent.trim().split(/\s+/).map(w => `<span class="pl">${esc(w)}</span>`).join(' '); p1.dataset.dividida = '1'; }
     gsap.fromTo('#pergunta1 .pl', { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none',
       scrollTrigger: { trigger: '.amostra', start: 'top 80%', end: 'center 45%', scrub: true } });
-    gsap.fromTo('.amostra', { rotationX: 14, rotationZ: -3, y: 60 }, { rotationX: 0, rotationZ: 1.2, y: 0, ease: 'none',
+    if (!suave) gsap.fromTo('.amostra', { rotationX: 14, rotationZ: -3, y: 60 }, { rotationX: 0, rotationZ: 1.2, y: 0, ease: 'none',
       scrollTrigger: { trigger: '.carta-mesa', start: 'top bottom', end: 'center 50%', scrub: true } });
-    if (desk) {
+    if (desk && !suave) {
       const mesa = $('.carta-mesa'), alvo = $('.amostra-p1');
       const ry = gsap.quickTo(alvo, 'rotationY', { duration: .7, ease: 'power3' }), rx = gsap.quickTo(alvo, 'rotationX', { duration: .7, ease: 'power3' });
       const mover = e => { const r = mesa.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 10); rx(-((e.clientY - r.top) / r.height - .5) * 7); };
@@ -1333,20 +1392,20 @@ function iniciarMovimento() {
       mesa.addEventListener('pointermove', mover); mesa.addEventListener('pointerleave', sair);
       ctx.add(() => () => { mesa.removeEventListener('pointermove', mover); mesa.removeEventListener('pointerleave', sair); });
     }
-    gsap.fromTo('.fig3 img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.fig3', start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (!suave) gsap.fromTo('.fig3 img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.fig3', start: 'top bottom', end: 'bottom top', scrub: true } });
 
     /* ===== IV. Jornada: linha do tempo desenhada (scrub) + objetos flutuantes (M06) ===== */
     gsap.fromTo('.trilho-tinta', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.passos', start: 'top 62%', end: 'bottom 62%', scrub: true } });
     $$('.passo').forEach(p => ScrollTrigger.create({ trigger: p, start: 'top 62%', onEnter: () => p.classList.add('ativo'), onLeaveBack: () => p.classList.remove('ativo') }));
     const palcoObj = $('.objetos');
-    $$('.objetos [data-prof]').forEach((el, i) => {
+    if (!suave) $$('.objetos [data-prof]').forEach((el, i) => {
       const p = parseFloat(el.dataset.prof);
-      const amp = desk ? .55 : .32;
+      const amp = desk ? .55 : .14;
       gsap.fromTo(el, { y: () => innerHeight * p * amp, rotation: -10 * p * (i % 2 ? -1 : 1) },
         { y: () => -innerHeight * p * amp, rotation: 10 * p * (i % 2 ? -1 : 1), ease: 'none',
           scrollTrigger: { trigger: desk ? '.jornada' : palcoObj, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
     });
-    gsap.fromTo('.moeda', { rotationY: -30, rotationX: 10 }, { rotationY: 510, rotationX: -6, ease: 'none',
+    if (!suave) gsap.fromTo('.moeda', { rotationY: -30, rotationX: 10 }, { rotationY: 510, rotationX: -6, ease: 'none',
       scrollTrigger: { trigger: desk ? '.jornada' : palcoObj, start: 'top bottom', end: 'bottom top', scrub: 1 } });
 
     /* ===== V. Ritual: 230 de 240 (M22 em capítulo preso) ===== */
@@ -1362,31 +1421,31 @@ function iniciarMovimento() {
     gsap.set('.regua-lida', { scaleX: 0 }); gsap.set('.regua-final', { scaleX: 0 });
     gsap.set('.regua-marcador', { y: -60, autoAlpha: 0 }); gsap.set('.lupa line', { opacity: 0 });
     gsap.set('.finais li', { y: 24, autoAlpha: 0, scaleY: .6 }); gsap.set('.etiqueta', { autoAlpha: 0, y: 12, filter: 'blur(6px)' });
-    const tlr = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.ritual-palco', start: 'top top', end: desk ? '+=230%' : '+=190%', pin: true, scrub: 1, onRefresh: linhasLupa } });
+    const tlr = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.ritual-palco', start: 'top top', end: desk ? '+=230%' : '+=190%', pin: true, scrub: SCRUB, onRefresh: linhasLupa } });
     tlr.fromTo(cont, { v: 1 }, { v: 230, duration: 2, onUpdate: () => pag.textContent = Math.round(cont.v) }, 0)
       .fromTo('.regua-lida', { scaleX: 0 }, { scaleX: 1, duration: 2 }, 0)
       .fromTo('.regua-marcador', { y: -60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .35, ease: 'power2.out' }, 2)
       .fromTo('.regua-final', { scaleX: 0 }, { scaleX: 1, duration: .35, ease: 'power1.out' }, 2.25)
       .fromTo('.lupa line', { opacity: 0 }, { opacity: 1, duration: .3 }, 2.45)
-      .fromTo('.finais li', { y: 24, autoAlpha: 0, scaleY: .6 }, { y: 0, autoAlpha: 1, scaleY: 1, duration: .5, stagger: .06, ease: 'power2.out' }, 2.55)
-      .fromTo('.etiqueta', { autoAlpha: 0, y: 12, filter: 'blur(6px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .4 }, 3.25)
+      .fromTo('.finais li', { y: suave ? 0 : 24, autoAlpha: 0, scaleY: suave ? 1 : .6 }, { y: 0, autoAlpha: 1, scaleY: 1, duration: .5, stagger: .06, ease: 'power2.out' }, 2.55)
+      .fromTo('.etiqueta', { autoAlpha: 0, y: suave ? 0 : 12, filter: suave ? 'blur(0px)' : 'blur(6px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .4 }, 3.25)
       .to({}, { duration: .5 });
     gsap.fromTo('.encontro-foto', { clipPath: 'inset(30% 12% 0% 12% round 9999px 9999px 0px 0px)' }, { clipPath: 'inset(0% 0% 0% 0% round 9999px 9999px 0px 0px)', ease: 'none',
-      scrollTrigger: { trigger: '.encontro-fig', start: 'top 95%', end: 'top 25%', scrub: 1 } });
-    gsap.fromTo('.encontro-foto img', { yPercent: -8, scale: 1.15 }, { yPercent: 8, scale: 1, ease: 'none', scrollTrigger: { trigger: '.encontro-fig', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.retrato', { rotation: -4, y: 40 }, { rotation: 0, y: 0, ease: 'none', scrollTrigger: { trigger: '.anfitriao', start: 'top bottom', end: 'center 55%', scrub: true } });
+      scrollTrigger: { trigger: '.encontro-fig', start: 'top 95%', end: 'top 25%', scrub: SCRUB } });
+    if (!suave) gsap.fromTo('.encontro-foto img', { yPercent: -8, scale: 1.15 }, { yPercent: 8, scale: 1, ease: 'none', scrollTrigger: { trigger: '.encontro-fig', start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (!suave) gsap.fromTo('.retrato', { rotation: -4, y: 40 }, { rotation: 0, y: 0, ease: 'none', scrollTrigger: { trigger: '.anfitriao', start: 'top bottom', end: 'center 55%', scrub: true } });
 
     /* ===== VI. Formatos: fotos que se abrem de baixo para cima ===== */
     $$('.formato .foto').forEach((f, i) => {
-      gsap.fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: f, start: `top ${92 - i * 4}%`, end: 'top 45%', scrub: 1 } });
+      gsap.fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: f, start: `top ${92 - i * 4}%`, end: 'top 45%', scrub: SCRUB } });
     });
 
     /* ===== VII. Perguntas: a Vestal acende com a leitura (M03 leve) ===== */
-    gsap.fromTo('.vestal img', { filter: 'brightness(0.18) contrast(1.2)', scale: 1.12 }, { filter: 'brightness(1) contrast(1)', scale: 1, ease: 'none',
+    gsap.fromTo('.vestal img', { filter: 'brightness(0.18) contrast(1.2)', scale: suave ? 1 : 1.12 }, { filter: 'brightness(1) contrast(1)', scale: 1, ease: 'none',
       scrollTrigger: { trigger: '.perguntas', start: 'top 85%', end: 'center 55%', scrub: true } });
 
     /* ===== Rodapé: cortina (M28) ===== */
-    gsap.fromTo('.rodape-dentro', { y: -90, opacity: .3 }, { y: 0, opacity: 1, ease: 'none',
+    if (!suave) gsap.fromTo('.rodape-dentro', { y: -90, opacity: .3 }, { y: 0, opacity: 1, ease: 'none',
       scrollTrigger: { trigger: 'main', start: 'bottom bottom', end: 'bottom top', scrub: true } });
   });
 
@@ -1397,7 +1456,7 @@ function iniciarMovimento() {
     dividir(reg); esconder(reg);
     reg.st = ScrollTrigger.create({
       trigger: reg.el, start: 'top 88%', once: true,
-      onEnter: () => (reg.iniciado = true, gsap.to(reg.linhas, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 1.15, ease: 'expo.out', stagger: .12,
+      onEnter: () => (reg.iniciado = true, gsap.to(reg.linhas, { ...(reduzido ? { autoAlpha: 1, duration: .45, ease: 'power1.out', stagger: .08 } : { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 1.15, ease: 'expo.out', stagger: .12 }),
         onComplete: () => { reg.feito = true; reg.el.innerHTML = reg.orig; } }))
     });
   });

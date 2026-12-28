@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta name="robots" content="noindex, nofollow">
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clube do Livro por Nikolas Ferreira</title>
@@ -562,14 +563,8 @@ main{position:relative;z-index:2;background:var(--papel);border-radius:0 0 clamp
 .assinatura{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--metal);margin:44px 0 30px}
 .rod-marca small{font-family:var(--sans);font-size:13px;opacity:.7;margin-left:6px}
 
-/* ============ Movimento reduzido: tudo legível sem prender ============ */
+/* ============ Movimento reduzido: versão suave (a narrativa continua; só sai o enfeite) ============ */
 html.reduzido .ab-dica i{animation:none}
-html.reduzido .gal-trilho{overflow-x:auto;scroll-snap-type:x mandatory;width:auto;padding-bottom:20px}
-html.reduzido .gal-trilho>*{scroll-snap-align:center}
-html.reduzido .gal-pin{height:auto;padding:120px 0 140px}
-html.reduzido .moldura .apagado{opacity:0}
-html.reduzido .enc-linhas p{opacity:1!important}
-html.reduzido .enc-veu{opacity:.85}
 html.reduzido .halo{opacity:.6}
 
 /* ============ Celular ============ */
@@ -688,6 +683,131 @@ html.reduzido .halo{opacity:.6}
   .rod-titulo{font-size:clamp(36px,10vw,48px)}
   .assinatura{margin:34px 0 24px}
 }
+
+/* ============ Rodada 3: celular impecável ============ */
+.aj-ico{display:none;width:18px;height:18px}
+html.reduzido .marcador-ctl.trava .fita-ctl,html.reduzido .marcador-ctl.trava .pega{animation:none}
+html.reduzido .livro .rot,html.reduzido .livro .capa{transition-duration:.2s}
+@media (max-width:760px){
+  /* fixos: Ajustar vira ícone discreto no cabeçalho, longe da barra de capítulos */
+  .ajustar-btn{top:14px;right:var(--aj-r,118px);left:auto;bottom:auto;z-index:61;width:36px;height:36px;padding:0;display:grid;place-items:center;opacity:.9}
+  .ajustar-btn::after{content:"";position:absolute;inset:-5px}
+  .ajustar-btn .aj-txt{display:none}
+  .aj-ico{display:block}
+  .painel{top:68px;max-height:calc(100svh - 160px);overflow:auto}
+  .marca-nome{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn-topo{position:relative;display:inline-flex;align-items:center;min-height:38px}
+  .btn-topo::after{content:"";position:absolute;inset:-4px -2px}
+  .capitulos{bottom:calc(10px + env(safe-area-inset-bottom))}
+  .cap-trilho a{min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 2px}
+  /* espaço reservado para a barra no fim de cada sala */
+  .sala{padding-bottom:116px}
+  .ritual-pin{padding-bottom:118px}
+  .gal-rodape,.enc-etq{bottom:calc(82px + env(safe-area-inset-bottom))}
+  /* toque: alvos de pelo menos 44px */
+  .btn-mini{min-height:44px;padding:10px 18px}
+  .creditos summary{padding:12px 0}
+  .opcoes button{min-height:40px;padding:8px 14px}
+  .painel .btn,.painel .btn-mini{min-height:44px}
+  .marca{padding:4px 0}
+  /* títulos sem palavra solta */
+  .titulo .l,.ab-titulo .l>span,.plano-nome,.rod-titulo,.pilar h3,.passo h3,.gal-intro h2,.planta-tit{text-wrap:balance}
+  /* abertura: o arco fica abaixo dos números, sem encostar */
+  .ab-grade{gap:30px;padding-bottom:20px}
+  .ab-arco{min-height:110px}
+  /* galeria: quadro + etiqueta cabem entre o cabeçalho e a barra */
+  .gal-pin{padding:70px 0 120px;box-sizing:border-box}
+  .gal-trilho{gap:48px}
+  .moldura{height:min(40svh,360px);padding:8px}
+  .quadro{gap:14px}
+  .etiqueta{font-size:12.5px;line-height:1.45;padding-bottom:0}
+  .etiqueta .et-n{font-size:16px;margin-bottom:4px}
+  .etiqueta strong{font-size:22px}
+  .etiqueta hr{margin:8px 0}
+  .etiqueta small{font-size:10.5px}
+  .livro-mes{margin:8px 0;padding:8px 0;gap:12px}
+  .mini-capa{width:34px;height:48px}
+  .lm-tit{font-size:17px}
+  .gal-intro p{font-size:17px}
+  /* kit: botões em grade 2 x 2, dica no alto do palco */
+  .pilulas{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;margin:0;padding:0}
+  .pilula{justify-content:flex-start;min-height:46px}
+  .palco-dica{top:14px;bottom:auto;left:0;right:0;text-align:center}
+  /* carta: dica do lacre abaixo do envelope */
+  .carta-rodape{gap:12px}
+  /* ritual e encontro */
+  .ritual-grade{margin-bottom:8px}
+  .enc-linhas{padding:0 20px}
+  /* rodapé: sem cortina no celular, para o título nunca ficar escondido */
+  .rodape{position:relative;min-height:0}
+  .preco .valor{display:block;margin:0 0 2px}
+  .faq-q{text-wrap:balance}
+  .rod-dentro{padding:96px 20px 48px}
+}
+/* telas baixas (375 x 667 e parecidas) */
+@media (max-width:760px) and (max-height:720px){
+  .ab-grade{padding-top:70px;gap:24px}
+  .kicker{margin-bottom:8px}
+  .ab-titulo{font-size:min(9.2vw,5.3svh);margin-bottom:10px}
+  .ab-apoio{font-size:15px;line-height:1.42;margin-bottom:12px}
+  .ab-acoes .btn{padding:11px 16px}
+  .ab-numeros{margin-top:12px}
+  .ab-numeros li{padding-top:8px}
+  .ab-numeros b{font-size:22px;margin-bottom:2px}
+  .ab-arco{min-height:70px}
+  .planta-tit{font-size:32px;margin-bottom:18px}
+  .planta li{padding:9px 4px;font-size:22px}
+  .gal-pin{padding:64px 0 112px}
+  .gal-intro h2{font-size:32px;margin-bottom:14px}
+  .moldura{height:33svh}
+  .etiqueta small,.etiqueta hr{display:none}
+  .etiqueta strong{font-size:20px}
+  .contador{font-size:96px}
+  .ritual-pin{padding-top:76px}
+  .regua{padding-top:24px}
+  .estado-pag{font-size:18px}
+  .enc-linhas .fr{font-size:25px}
+}
+
+/* ============ Sem JavaScript (ou CDN fora): página simples e organizada ============ */
+html:not(.js) .abertura{height:auto;min-height:0;overflow:visible}
+html:not(.js) .ab-janela,html:not(.js) .ab-dica{display:none}
+html:not(.js) .ab-grade{height:auto;min-height:88vh}
+html:not(.js) .ab-arco{background:#2a2a22 url("imagens/04_biblioteca/salao-de-biblioteca-janelas-em-arco.jpg") 50% 40%/cover;border-radius:999px 999px 0 0;min-height:320px}
+html:not(.js) .ab-planta{position:relative;opacity:1;visibility:visible;pointer-events:auto;padding:72px var(--margem) 96px;border-top:1px solid var(--linha)}
+html:not(.js) .ab-legenda{position:static;text-align:left;padding:0 var(--margem) 20px}
+html:not(.js) .gal-pin{height:auto;padding:120px 0 72px}
+html:not(.js) .gal-trilho{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:24px;align-items:flex-start}
+html:not(.js) .gal-trilho>*{scroll-snap-align:start}
+html:not(.js) .moldura .apagado,html:not(.js) .gal-rodape,html:not(.js) .palco-dica,html:not(.js) .pilulas{display:none}
+html:not(.js) .palco{height:auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:28px;padding:40px 24px}
+html:not(.js) .kit-obj{position:relative}
+html:not(.js) [data-obj="livro"]{width:min(240px,40%)}
+html:not(.js) [data-obj="carta"]{width:min(260px,44%)}
+html:not(.js) [data-obj="marcador"]{width:min(56px,12%)}
+html:not(.js) [data-obj="moeda"]{width:min(180px,30%)}
+html:not(.js) .carta-cena{height:auto;display:block;perspective:none}
+html:not(.js) .env{width:100%;max-width:560px;aspect-ratio:auto;margin:0 auto}
+html:not(.js) .env-fundo,html:not(.js) .env-frente,html:not(.js) .env-aba,html:not(.js) .lacre,html:not(.js) .lacre-dica,html:not(.js) .halo,html:not(.js) #revelar2,html:not(.js) #cartaEstado{display:none}
+html:not(.js) .carta-folha{position:relative;inset:auto;height:auto}
+html:not(.js) .cf-sup,html:not(.js) .cf-inf{position:relative;top:auto;height:auto;transform:none}
+html:not(.js) .p2{opacity:1;filter:none}
+html:not(.js) .calendario,html:not(.js) #btnAtraso,html:not(.js) .legenda-cal{display:none}
+html:not(.js) .ritual-pin{min-height:0;padding-top:130px}
+html:not(.js) .r-lidas{transform:scaleX(1)}
+html:not(.js) .marcador-ctl,html:not(.js) .regua-escala span:nth-child(2){visibility:hidden}
+html:not(.js) .enc-pin{height:auto;min-height:80vh;padding:120px 0}
+html:not(.js) .enc-veu{opacity:.85}
+html:not(.js) .enc-linhas .fr,html:not(.js) .enc-linhas .placa{opacity:1}
+html:not(.js) .seletor{display:none}
+html:not(.js) .planos{gap:56px}
+html:not(.js) .plano{grid-area:auto;opacity:1;visibility:visible}
+html:not(.js) [data-escolher]{display:none}
+html:not(.js) .faq-r{height:auto}
+html:not(.js) .faq-q i{display:none}
+html:not(.js) .capitulos{display:none}
+html:not(.js) .ajustar-btn{display:none}
+html:not(.js) .rodape{position:relative}
 </style>
 </head>
 <body>
@@ -869,7 +989,7 @@ html.reduzido .halo{opacity:.6}
         </div>
         <div class="legenda-kit" id="legendaKit" aria-live="polite">
           <h3 id="lkTitulo">O livro</h3>
-          <p id="lkTexto"></p>
+          <p id="lkTexto">O Conhecimento do Santo, a obra do primeiro mês. Toque para folhear.</p>
           <div class="acoes" id="lkAcoes"></div>
           <p class="credito" id="lkCredito"></p>
         </div>
@@ -1015,9 +1135,9 @@ html.reduzido .halo{opacity:.6}
       <div class="ritual-grade">
         <div>
           <p class="contador-rot">Página atual de um livro de 240</p>
-          <p class="contador" aria-hidden="true"><span id="contNum">1</span><small>de 240</small></p>
+          <p class="contador" aria-hidden="true"><span id="contNum">230</span><small>de 240</small></p>
         </div>
-        <p class="estado-pag" id="estadoPag" aria-live="polite">Começo da leitura. Um trecho por dia.</p>
+        <p class="estado-pag" id="estadoPag" aria-live="polite">Pare aqui. As dez páginas finais ficam guardadas para o encontro.</p>
       </div>
       <div class="regua" id="regua">
         <div class="regua-trilho">
@@ -1125,7 +1245,13 @@ html.reduzido .halo{opacity:.6}
         <p class="placa">Sala VIII</p>
         <h2 class="titulo titulo-m titulo-foco"><span class="l">Perguntas frequentes</span></h2>
       </div>
-      <div class="faq-lista" id="faq"></div>
+      <div class="faq-lista" id="faq">
+        <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-r0" id="faq-q0">Preciso já ter o hábito de ler?<i aria-hidden="true"></i></button></h3><div class="faq-r" id="faq-r0" role="region" aria-labelledby="faq-q0"><p>Não. A proposta é justamente ajudar você a construir esse hábito com orientação diária e leituras organizadas.</p></div></div>
+        <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-r1" id="faq-q1">O Nikolas estará nos encontros?<i aria-hidden="true"></i></button></h3><div class="faq-r" id="faq-r1" role="region" aria-labelledby="faq-q1"><p>A proposta da temporada é que Nikolas conduza pessoalmente os três encontros mensais online.</p></div></div>
+        <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-r2" id="faq-q2">Posso participar de qualquer lugar do Brasil?<i aria-hidden="true"></i></button></h3><div class="faq-r" id="faq-r2" role="region" aria-labelledby="faq-q2"><p>Sim. A leitura, os materiais complementares e os encontros online foram pensados para acompanhar você de onde estiver.</p></div></div>
+        <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-r3" id="faq-q3">E se eu perder um encontro ao vivo?<i aria-hidden="true"></i></button></h3><div class="faq-r" id="faq-r3" role="region" aria-labelledby="faq-q3"><p>As gravações serão disponibilizadas na área de membros, para você retomar a jornada no seu ritmo.</p></div></div>
+        <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-r4" id="faq-q4">Qual é a diferença entre os dois planos?<i aria-hidden="true"></i></button></h3><div class="faq-r" id="faq-r4" role="region" aria-labelledby="faq-q4"><p>O plano físico inclui a coleção de livros e o kit da temporada. Os dois formatos compartilham a mesma jornada de leitura e os encontros online.</p></div></div>
+      </div>
     </div>
   </section>
 </main>
@@ -1161,7 +1287,7 @@ html.reduzido .halo{opacity:.6}
   <a class="cap-cta" href="#formatos">Conhecer as experiências</a>
 </nav>
 
-<button class="ajustar-btn" id="ajustarBtn" type="button" aria-expanded="false" aria-controls="painel">Ajustar</button>
+<button class="ajustar-btn" id="ajustarBtn" type="button" aria-expanded="false" aria-controls="painel" aria-label="Ajustar" title="Ajustar"><svg class="aj-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h9M15 6h2M3 14h2M8 14h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="13.5" cy="6" r="1.8" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="6.5" cy="14" r="1.8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="aj-txt">Ajustar</span></button>
 <div class="painel" id="painel" role="dialog" aria-label="Painel de ensaio" hidden>
   <h2>Painel de ensaio</h2>
   <p class="nota">Troque nome, serifa e cores. Tudo muda na página e pode ser baixado numa cópia.</p>
@@ -1215,8 +1341,11 @@ const CONFIG = {
 };
 /*CONFIG-FIM*/
 
+if (!(window.gsap && window.ScrollTrigger && window.Flip && window.Draggable)) document.documentElement.classList.remove("js");
+else (function () {
+
 // Cópia limpa do documento, antes de qualquer animação mexer no DOM (usada no "Baixar cópia").
-const DOC_ORIGINAL = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+const DOC_ORIGINAL = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(/^<html([^>]*?) class="js"/, "<html$1");
 
 const PALETAS = {
   Bosque: { papel: "#F6F0DF", tinta: "#18372D", destaque: "#AB482C", metal: "#D6B371" },
@@ -1283,7 +1412,7 @@ function clipArco() {
 gsap.set(abJanela, { clipPath: clipArco() });
 
 function entradaInicial() {
-  if (REDUZ) return;
+  if (REDUZ) { gsap.from("#abTexto, #abJanela", { autoAlpha: 0, duration: 0.4, stagger: 0.1 }); return; }
   const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
   tl.from(".ab-titulo .l > span", { yPercent: 110, duration: 1.3, stagger: 0.12 })
     .from(".kicker", { autoAlpha: 0, y: 12, duration: 1 }, 0.1)
@@ -1295,45 +1424,48 @@ function entradaInicial() {
 }
 
 const mm = gsap.matchMedia();
+// Narrativa ligada à rolagem: roda nos dois modos. "cheio" acrescenta só o que é decorativo
+// (zoom grande, parallax, objetos que caem, desfoque); "suave" usa só máscara e opacidade.
+const MODOS = { cheio: "(prefers-reduced-motion: no-preference)", suave: "(prefers-reduced-motion: reduce)", mob: "(max-width: 760px)" };
 
-mm.add({ cheio: "(prefers-reduced-motion: no-preference)", mob: "(max-width: 760px)" }, ctx => {
+mm.add(MODOS, ctx => {
   const { cheio, mob } = ctx.conditions;
-  if (!cheio) {
-    const ajusta = () => gsap.set(abJanela, { clipPath: clipArco() });
-    window.addEventListener("resize", ajusta);
-    return () => window.removeEventListener("resize", ajusta);
-  }
   const img = abJanela.querySelector("img");
   const tl = gsap.timeline({
-    scrollTrigger: { trigger: abertura, start: "top top", end: mob ? "+=130%" : "+=170%", pin: true, scrub: 1, invalidateOnRefresh: true }
+    scrollTrigger: { trigger: abertura, start: "top top", end: mob ? "+=130%" : "+=170%", pin: true, scrub: cheio ? 1 : true, invalidateOnRefresh: true }
   });
   tl.fromTo(abJanela, { clipPath: () => clipArco() }, { clipPath: "inset(0px 0px 0px 0px round 0px 0px 0px 0px)", ease: "power2.inOut", duration: 0.5 }, 0)
-    .to("#abTexto", { autoAlpha: 0, y: -60, filter: "blur(6px)", ease: "power1.in", duration: 0.3 }, 0)
-    .to(".ab-dica, .ab-legenda, #abArco", { autoAlpha: 0, duration: 0.15 }, 0)
-    .fromTo(img, { scale: 1.12 }, { scale: 1, ease: "none", duration: 0.5 }, 0)
-    .to(img, { scale: mob ? 2.4 : 2.9, transformOrigin: "50% 36%", ease: "power2.in", duration: 0.5 }, 0.5)
-    .to(".ab-luz", { opacity: 1, ease: "power1.in", duration: 0.2 }, 0.72)
+    .to("#abTexto", cheio ? { autoAlpha: 0, y: -60, filter: "blur(6px)", ease: "power1.in", duration: 0.3 } : { autoAlpha: 0, ease: "none", duration: 0.25 }, 0)
+    .to(".ab-dica, .ab-legenda, #abArco", { autoAlpha: 0, duration: 0.15 }, 0);
+  if (cheio) {
+    tl.fromTo(img, { scale: 1.12 }, { scale: 1, ease: "none", duration: 0.5 }, 0)
+      .to(img, { scale: mob ? 2.4 : 2.9, transformOrigin: "50% 36%", ease: "power2.in", duration: 0.5 }, 0.5);
+  }
+  tl.to(".ab-luz", { opacity: 1, ease: "power1.in", duration: 0.2 }, 0.72)
     .to(img, { autoAlpha: 0, duration: 0.01 }, 0.93)
-    .fromTo("#abPlanta", { autoAlpha: 0, y: 30, filter: "blur(10px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", ease: "power2.out", duration: 0.18 }, 0.84)
+    .fromTo("#abPlanta", cheio ? { autoAlpha: 0, y: 30, filter: "blur(10px)" } : { autoAlpha: 0 },
+      cheio ? { autoAlpha: 1, y: 0, filter: "blur(0px)", ease: "power2.out", duration: 0.18 } : { autoAlpha: 1, ease: "none", duration: 0.14 }, 0.84)
     .to({}, { duration: 0.12 });
 });
 
 /* ---------- Sala I: janela que se abre (M14) ---------- */
-mm.add("(prefers-reduced-motion: no-preference)", () => {
+mm.add(MODOS, ctx => {
+  const { cheio } = ctx.conditions;
   gsap.fromTo("#obraJanela", { clipPath: "inset(18% 22% 0% 22% round 999px 999px 6px 6px)" },
     { clipPath: "inset(0% 0% 0% 0% round 999px 999px 6px 6px)", ease: "none",
-      scrollTrigger: { trigger: "#obraJanela", start: "top 90%", end: "top 30%", scrub: 1 } });
-  gsap.fromTo("#obraJanela img", { scale: 1.3 }, { scale: 1, ease: "none",
+      scrollTrigger: { trigger: "#obraJanela", start: "top 90%", end: "top 30%", scrub: cheio ? 1 : true } });
+  if (cheio) gsap.fromTo("#obraJanela img", { scale: 1.3 }, { scale: 1, ease: "none",
       scrollTrigger: { trigger: "#obraJanela", start: "top 90%", end: "bottom 30%", scrub: 1 } });
 });
 
 /* ---------- Sala II: pilares em nichos que se abrem ---------- */
-mm.add("(prefers-reduced-motion: no-preference)", () => {
+mm.add(MODOS, ctx => {
+  const { cheio } = ctx.conditions;
   $$(".pilar").forEach((p, i) => {
     gsap.fromTo(p.querySelector(".nicho"), { clipPath: "inset(26% 20% 0% 20% round 999px 999px 6px 6px)" },
       { clipPath: "inset(0% 0% 0% 0% round 999px 999px 6px 6px)", ease: "none",
-        scrollTrigger: { trigger: p, start: `top ${94 - i * 4}%`, end: "top 38%", scrub: 1 } });
-    gsap.fromTo(p.querySelector("img"), { scale: 1.28 }, { scale: 1, ease: "none",
+        scrollTrigger: { trigger: p, start: `top ${94 - i * 4}%`, end: "top 38%", scrub: cheio ? 1 : true } });
+    if (cheio) gsap.fromTo(p.querySelector("img"), { scale: 1.28 }, { scale: 1, ease: "none",
         scrollTrigger: { trigger: p, start: "top 95%", end: "bottom 30%", scrub: 1 } });
   });
 });
@@ -1345,12 +1477,13 @@ const quadros = $$("[data-quadro]");
 ScrollTrigger.create({ trigger: "#temporada", start: "top bottom+=1400", once: true,
   onEnter: () => $$("#temporada img").forEach(i => i.loading = "eager") });
 
-mm.add("(prefers-reduced-motion: no-preference)", () => {
+mm.add(MODOS, ctx => {
+  const { cheio } = ctx.conditions;
   const dist = () => Math.max(0, trilho.scrollWidth - window.innerWidth);
   const mover = gsap.to(trilho, {
     x: () => -dist(), ease: "none",
     scrollTrigger: {
-      trigger: "#temporada", start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
+      trigger: "#temporada", start: "top top", end: () => "+=" + dist(), pin: true, scrub: cheio ? 1 : true, invalidateOnRefresh: true,
       onUpdate: s => {
         gsap.set("#galBarra", { scaleX: s.progress });
         const n = quadros.length;
@@ -1361,9 +1494,9 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   quadros.forEach(q => {
     gsap.fromTo(q.querySelector(".apagado"), { opacity: 0.85 }, { opacity: 0, ease: "none",
       scrollTrigger: { trigger: q, containerAnimation: mover, start: "left 92%", end: "left 40%", scrub: true } });
-    gsap.from(q.querySelector(".etiqueta"), { autoAlpha: 0, y: 30, ease: "none",
+    gsap.from(q.querySelector(".etiqueta"), { autoAlpha: 0, y: cheio ? 30 : 0, ease: "none",
       scrollTrigger: { trigger: q, containerAnimation: mover, start: "left 75%", end: "left 35%", scrub: true } });
-    gsap.fromTo(q.querySelector("img"), { scale: 1.12 }, { scale: 1, ease: "none",
+    if (cheio) gsap.fromTo(q.querySelector("img"), { scale: 1.12 }, { scale: 1, ease: "none",
       scrollTrigger: { trigger: q, containerAnimation: mover, start: "left right", end: "right left", scrub: true } });
   });
 });
@@ -1565,14 +1698,17 @@ function abrirCarta() {
   if (cartaAberta) return;
   cartaAberta = true;
   tlCarta = tlCarta || montarCarta();
-  if (REDUZ) tlCarta.progress(1); else tlCarta.play();
+  if (REDUZ) { tlCarta.progress(1); gsap.fromTo("#cartaCena", { autoAlpha: 0.2 }, { autoAlpha: 1, duration: 0.35 }); } else tlCarta.play();
   setTimeout(() => $("#revelar2").focus({ preventScroll: true }), REDUZ ? 0 : 2600);
 }
 $("#lacre").addEventListener("click", abrirCarta);
+// o lacre fica à frente da aba no espaço 3D, e tocar em qualquer parte do envelope fechado também abre
+gsap.set("#lacre", { z: 4 });
+env.addEventListener("click", e => { if (!cartaAberta && !e.target.closest("#lacre")) abrirCarta(); });
 $("#revelar2").addEventListener("click", () => {
   if (!p2Revelada) {
     p2Revelada = true;
-    gsap.to("#p2", { opacity: 1, filter: "blur(0px)", duration: REDUZ ? 0.01 : 1, ease: "power2.out" });
+    gsap.to("#p2", { opacity: 1, filter: "blur(0px)", duration: REDUZ ? 0.35 : 1, ease: "power2.out" });
     $("#cartaEstado").textContent = "As duas perguntas voltam no encontro.";
     $("#revelar2").textContent = "Fechar a carta";
   } else {
@@ -1603,12 +1739,12 @@ mm.add("(min-width: 761px) and (hover: hover) and (prefers-reduced-motion: no-pr
 
 /* ---------- Sala V: o caminho em quatro passos ---------- */
 const passos = $$(".passo");
-if (REDUZ) { passos.forEach(p => p.classList.add("on")); gsap.set("#passosFill", { scaleX: 1 }); }
-mm.add("(prefers-reduced-motion: no-preference)", () => {
+mm.add(MODOS, ctx => {
+  const { cheio } = ctx.conditions;
   ScrollTrigger.create({ trigger: ".passos", start: "top 82%", end: "bottom 60%", scrub: true,
     onUpdate: s => { gsap.set("#passosFill", { scaleX: s.progress }); passos.forEach((p, i) => p.classList.toggle("on", s.progress > 0.01 && s.progress >= i / passos.length)); } });
-  gsap.from(".passo", { autoAlpha: 0, y: 24, stagger: 0.12, duration: 0.9, ease: "power2.out",
-    scrollTrigger: { trigger: ".passos", start: "top 85%", once: true } });
+  gsap.from(".passo", cheio ? { autoAlpha: 0, y: 24, stagger: 0.12, duration: 0.9, ease: "power2.out", scrollTrigger: { trigger: ".passos", start: "top 85%", once: true } }
+    : { autoAlpha: 0, stagger: 0.06, duration: 0.35, scrollTrigger: { trigger: ".passos", start: "top 85%", once: true } });
 });
 
 /* ---------- Anexo: um mês de leitura ---------- */
@@ -1663,15 +1799,16 @@ $("#btnAtraso").addEventListener("click", e => {
   selecionarDia(atraso ? 14 : 1, atraso);
 });
 selecionarDia(1);
-mm.add("(prefers-reduced-motion: no-preference)", () => {
+mm.add(MODOS, ctx => {
+  const { cheio } = ctx.conditions;
   // o mês passa com a rolagem: os dias se acendem em ordem
   const dias = $$(".dia", cal);
   ScrollTrigger.create({ trigger: cal, start: "top 75%", end: "bottom 45%", scrub: true,
     onUpdate: s => { const n = Math.round(s.progress * 30); dias.forEach((x, i) => x.classList.toggle("passou", i < n)); } });
   gsap.fromTo("#jornadaFoto", { clipPath: "inset(30% 20% 0% 20% round 999px 999px 8px 8px)" },
     { clipPath: "inset(0% 0% 0% 0% round 999px 999px 8px 8px)", ease: "none",
-      scrollTrigger: { trigger: "#jornadaFoto", start: "top 95%", end: "top 35%", scrub: 1 } });
-  gsap.fromTo("#jornadaFoto img", { scale: 1.3, yPercent: -6 }, { scale: 1, yPercent: 0, ease: "none",
+      scrollTrigger: { trigger: "#jornadaFoto", start: "top 95%", end: "top 35%", scrub: cheio ? 1 : true } });
+  if (cheio) gsap.fromTo("#jornadaFoto img", { scale: 1.3, yPercent: -6 }, { scale: 1, yPercent: 0, ease: "none",
       scrollTrigger: { trigger: "#jornadaFoto", start: "top 95%", end: "bottom 20%", scrub: 1 } });
 });
 
@@ -1724,8 +1861,8 @@ mk.addEventListener("keydown", e => {
   else if (e.key === "End") { e.preventDefault(); setPag(240); }
 });
 window.addEventListener("resize", () => { dragMk.applyBounds({ minX: 0, maxX: rMain.offsetWidth }); setPag(pag); });
-setPag(REDUZ ? 230 : 1);
-mm.add("(prefers-reduced-motion: no-preference)", ctx => {
+setPag(1);
+mm.add(MODOS, ctx => {
   ScrollTrigger.create({
     trigger: "#ritualPin", start: "top top", end: mqMob.matches ? "+=110%" : "+=140%", pin: true, scrub: true,
     onUpdate: s => setPag(1 + Math.min(1, s.progress / 0.82) * 229)
@@ -1733,16 +1870,18 @@ mm.add("(prefers-reduced-motion: no-preference)", ctx => {
 });
 
 /* ---------- Sala VI: o encontro (M10 + M14) ---------- */
-mm.add({ cheio: "(prefers-reduced-motion: no-preference)", mob: "(max-width: 760px)" }, ctx => {
-  if (!ctx.conditions.cheio) return;
-  const mob = ctx.conditions.mob;
-  const tl = gsap.timeline({ scrollTrigger: { trigger: "#encPin", start: "top top", end: mob ? "+=170%" : "+=220%", pin: true, scrub: 1 } });
+mm.add(MODOS, ctx => {
+  const { cheio, mob } = ctx.conditions;
+  const tl = gsap.timeline({ scrollTrigger: { trigger: "#encPin", start: "top top", end: mob ? "+=170%" : "+=220%", pin: true, scrub: cheio ? 1 : true } });
   tl.fromTo("#encQuadro", { clipPath: mob ? "inset(30% 18% 30% 18% round 200px 200px 0px 0px)" : "inset(22% 36% 22% 36% round 300px 300px 0px 0px)" },
-              { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)", ease: "power2.inOut", duration: 0.35 })
-    .fromTo("#encQuadro img", { scale: 1.25 }, { scale: 1, ease: "none", duration: 0.35 }, 0)
-    .to("#encQuadro img", { scale: mob ? 2.2 : 2.6, transformOrigin: "52% 58%", ease: "power2.in", duration: 0.45 }, 0.35)
-    .to("#encVeu", { opacity: 0.92, ease: "none", duration: 0.35 }, 0.42)
-    .fromTo("#encLinhas p", { autoAlpha: 0, y: 26, filter: "blur(8px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", stagger: 0.07, duration: 0.12, ease: "power2.out" }, 0.55)
+              { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)", ease: "power2.inOut", duration: 0.35 });
+  if (cheio) {
+    tl.fromTo("#encQuadro img", { scale: 1.25 }, { scale: 1, ease: "none", duration: 0.35 }, 0)
+      .to("#encQuadro img", { scale: mob ? 2.2 : 2.6, transformOrigin: "52% 58%", ease: "power2.in", duration: 0.45 }, 0.35);
+  }
+  tl.to("#encVeu", { opacity: 0.92, ease: "none", duration: 0.35 }, 0.42)
+    .fromTo("#encLinhas p", cheio ? { autoAlpha: 0, y: 26, filter: "blur(8px)" } : { autoAlpha: 0 },
+      cheio ? { autoAlpha: 1, y: 0, filter: "blur(0px)", stagger: 0.07, duration: 0.12, ease: "power2.out" } : { autoAlpha: 1, stagger: 0.07, duration: 0.12, ease: "none" }, 0.55)
     .to({}, { duration: 0.1 });
 });
 
@@ -1762,6 +1901,7 @@ function escolherFormato(f, animar = true) {
   moverIndicador();
   $$("#vitrine .cena").forEach(c => c.classList.toggle("ativa", c.dataset.cena === f));
   $$(".plano").forEach(p => { const on = p.dataset.plano === f; p.classList.toggle("ativo", on); p.inert = !on; p.setAttribute("aria-hidden", String(!on)); });
+  if (animar && REDUZ) gsap.fromTo(`.plano[data-plano="${f}"], #vitrine .cena-${f}`, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "none", clearProps: "opacity,visibility" });
   if (animar && !REDUZ) {
     gsap.fromTo(`.plano[data-plano="${f}"] > *`, { autoAlpha: 0, y: 10, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.62, stagger: 0.05, ease: "power2.out", delay: 0.12 });
     gsap.from(`#vitrine .cena-${f} .peca`, { y: -60, rotation: i => [-6, 5, -3, 8][i % 4], autoAlpha: 0, duration: 0.83, ease: "power3.out", stagger: 0.07, delay: 0.1 });
@@ -1782,46 +1922,46 @@ $$("[data-escolher]").forEach(btn => btn.addEventListener("click", () => {
   const r = $("#resultado");
   r.hidden = false;
   r.focus({ preventScroll: true });
-  if (!REDUZ) gsap.fromTo(r, { autoAlpha: 0, y: 16, filter: "blur(8px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power2.out" });
+  if (REDUZ) gsap.fromTo(r, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 });
+  else gsap.fromTo(r, { autoAlpha: 0, y: 16, filter: "blur(8px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power2.out" });
   ScrollTrigger.refresh();
 }));
 $("#btnTrocar").addEventListener("click", () => { $("#resultado").hidden = true; ScrollTrigger.refresh(); selBtns.find(x => x.dataset.formato !== formato).focus(); });
 escolherFormato("fisico", false);
 window.addEventListener("resize", moverIndicador);
-mm.add("(prefers-reduced-motion: no-preference)", () => {
+mm.add(MODOS, ctx => {
+  const { cheio } = ctx.conditions;
   gsap.fromTo("#vitrine", { clipPath: "inset(12% 14% 12% 14% round 300px 300px 30px 30px)" },
     { clipPath: "inset(0% 0% 0% 0% round 30px 30px 30px 30px)", ease: "none",
-      scrollTrigger: { trigger: "#vitrine", start: "top 95%", end: "top 30%", scrub: 1 } });
-  gsap.from("#vitrine .cena-fisico .peca", { y: i => -200 - i * 50, rotation: i => [-14, 9, -5, 18][i % 4], autoAlpha: 0, stagger: 0.15, ease: "power2.out",
+      scrollTrigger: { trigger: "#vitrine", start: "top 95%", end: "top 30%", scrub: cheio ? 1 : true } });
+  if (cheio) gsap.from("#vitrine .cena-fisico .peca", { y: i => -200 - i * 50, rotation: i => [-14, 9, -5, 18][i % 4], autoAlpha: 0, stagger: 0.15, ease: "power2.out",
       scrollTrigger: { trigger: "#vitrine", start: "top 80%", end: "center 55%", scrub: 1 } });
 });
 
 /* ---------- Sala VIII: perguntas frequentes ---------- */
-const FAQ = [
-  ["Preciso já ter o hábito de ler?", "Não. A proposta é justamente ajudar você a construir esse hábito com orientação diária e leituras organizadas."],
-  ["O Nikolas estará nos encontros?", "A proposta da temporada é que Nikolas conduza pessoalmente os três encontros mensais online."],
-  ["Posso participar de qualquer lugar do Brasil?", "Sim. A leitura, os materiais complementares e os encontros online foram pensados para acompanhar você de onde estiver."],
-  ["E se eu perder um encontro ao vivo?", "As gravações serão disponibilizadas na área de membros, para você retomar a jornada no seu ritmo."],
-  ["Qual é a diferença entre os dois planos?", "O plano físico inclui a coleção de livros e o kit da temporada. Os dois formatos compartilham a mesma jornada de leitura e os encontros online."]
-];
-const faq = $("#faq");
-faq.innerHTML = FAQ.map(([q, r], i) => `<div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-r${i}" id="faq-q${i}">${q}<i aria-hidden="true"></i></button></h3><div class="faq-r" id="faq-r${i}" role="region" aria-labelledby="faq-q${i}"><p>${r}</p></div></div>`).join("");
 $$(".faq-q").forEach(b => b.addEventListener("click", () => {
   const aberto = b.getAttribute("aria-expanded") === "true";
   const painel = $("#" + b.getAttribute("aria-controls"));
   b.setAttribute("aria-expanded", String(!aberto));
-  gsap.to(painel, { height: aberto ? 0 : "auto", duration: REDUZ ? 0.01 : 0.6, ease: "power3.inOut", onComplete: () => ScrollTrigger.refresh() });
+  gsap.to(painel, { height: aberto ? 0 : "auto", duration: REDUZ ? 0.2 : 0.6, ease: REDUZ ? "none" : "power3.inOut", onComplete: () => ScrollTrigger.refresh() });
 }));
 
 /* ---------- Títulos: saem do desfoque (M08) e linhas acendem (M09) ---------- */
-mm.add("(prefers-reduced-motion: no-preference)", () => {
-  gsap.set(".titulo-foco", { autoAlpha: 0, filter: "blur(12px)", y: 14 });
-  ScrollTrigger.batch(".titulo-foco", { start: "top 86%", once: true,
-    onEnter: els => gsap.to(els, { autoAlpha: 1, filter: "blur(0px)", y: 0, duration: 1, ease: "power2.out", stagger: 0.12 }) });
+mm.add(MODOS, ctx => {
+  const { cheio } = ctx.conditions;
+  if (cheio) {
+    gsap.set(".titulo-foco", { autoAlpha: 0, filter: "blur(12px)", y: 14 });
+    ScrollTrigger.batch(".titulo-foco", { start: "top 86%", once: true,
+      onEnter: els => gsap.to(els, { autoAlpha: 1, filter: "blur(0px)", y: 0, duration: 1, ease: "power2.out", stagger: 0.12 }) });
+  } else {
+    gsap.set(".titulo-foco", { autoAlpha: 0 });
+    ScrollTrigger.batch(".titulo-foco", { start: "top 92%", once: true,
+      onEnter: els => gsap.to(els, { autoAlpha: 1, duration: 0.4, ease: "none", stagger: 0.06 }) });
+  }
   $$(".titulo .l").forEach(l => gsap.fromTo(l, { opacity: 0.25 }, { opacity: 1, ease: "none",
     scrollTrigger: { trigger: l, start: "top 88%", end: "top 55%", scrub: true } }));
   // Cortina final (M28)
-  gsap.from("#rodDentro", { y: -90, autoAlpha: 0.3, ease: "none",
+  if (cheio) gsap.from("#rodDentro", { y: -90, autoAlpha: 0.3, ease: "none",
     scrollTrigger: { trigger: "#conteudo", start: "bottom bottom", end: "bottom 20%", scrub: true } });
 });
 
@@ -1846,7 +1986,7 @@ function marcarCapitulo(cap) {
   barra.classList.toggle("sem-cta", cap === "formatos");
 }
 function iniciarNavegacao() {
-  ScrollTrigger.create({ start: 40, end: "max", onToggle: s => topo.classList.toggle("rolado", s.isActive) });
+  ScrollTrigger.create({ start: 40, end: () => ScrollTrigger.maxScroll(window) + 200, onToggle: s => topo.classList.toggle("rolado", s.isActive) });
   ScrollTrigger.create({ trigger: "#sala-1", start: "top 70%", endTrigger: "#conteudo", end: "bottom 80%", onToggle: s => mostrarBarra(s.isActive) });
   $$("[data-sala]").forEach(sec => {
     ScrollTrigger.create({ trigger: sec, start: "top 50%", end: "bottom 50%",
@@ -1857,12 +1997,17 @@ function iniciarNavegacao() {
         topo.classList.toggle("escuro", sec.dataset.tema === "escuro");
       } });
   });
-  ScrollTrigger.create({ trigger: "#conteudo", start: "bottom 70px", end: "max", onToggle: s => { if (s.isActive) topo.classList.add("escuro"); else topo.classList.remove("escuro"); } });
+  ScrollTrigger.create({ trigger: "#conteudo", start: "bottom 70px", end: () => ScrollTrigger.maxScroll(window) + 200, onToggle: s => { if (s.isActive) topo.classList.add("escuro"); else topo.classList.remove("escuro"); } });
   ScrollTrigger.create({ trigger: "#entrada", start: "top top", end: "bottom 50%", onEnterBack: () => { $("#salaAtual").textContent = "Entrada"; marcarCapitulo(null); topo.classList.remove("escuro"); } });
 }
 
 /* ---------- Painel de ensaio ---------- */
 const painel = $("#painel"), ajBtn = $("#ajustarBtn");
+// no celular o Ajustar fica no cabeçalho, logo à esquerda do botão Participar
+function posAjustar() { const b = $(".btn-topo").getBoundingClientRect(); ajBtn.style.setProperty("--aj-r", (document.documentElement.clientWidth - b.left + 8) + "px"); }
+posAjustar();
+window.addEventListener("resize", posAjustar);
+document.fonts && document.fonts.ready.then(posAjustar);
 function abrirPainel(on) {
   painel.hidden = !on;
   ajBtn.setAttribute("aria-expanded", String(on));
@@ -1912,6 +2057,7 @@ document.fonts.ready.then(() => {
   ScrollTrigger.refresh();
 });
 window.addEventListener("load", () => { ScrollTrigger.refresh(); setPag(pag); });
+})();
 </script>
 </body>
 </html>
