@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clube do Livro por Nikolas Ferreira</title>
+<meta name="description" content="Protótipo C, O Museu: o Clube do Livro por Nikolas Ferreira, percorrido por salas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ Base ============ */
+:root{
+  --papel:#F7F2DE; --tinta:#353820; --destaque:#93431E; --metal:#D9C280;
+  --serif:"Newsreader", Georgia, serif; --sans:"Hanken Grotesk", system-ui, sans-serif;
+  --papel-2:color-mix(in srgb, var(--papel) 91%, var(--tinta));
+  --papel-3:color-mix(in srgb, var(--papel) 82%, var(--tinta));
+  --suave:color-mix(in srgb, var(--tinta) 70%, var(--papel));
+  --linha:color-mix(in srgb, var(--tinta) 20%, transparent);
+  --escuro:color-mix(in srgb, var(--tinta) 78%, #000);
+  --escuro-2:color-mix(in srgb, var(--tinta) 55%, #000);
+  --metal-escuro:color-mix(in srgb, var(--metal) 60%, var(--tinta));
+  --curva-sel:cubic-bezier(.4,0,.2,1);
+  --margem:clamp(20px, 6vw, 96px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lenis, html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--serif);font-size:19px;line-height:1.55;overflow-x:clip;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+a{color:inherit}
+em{font-style:italic}
+:focus-visible{outline:2px solid var(--destaque);outline-offset:3px;border-radius:4px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sans{font-family:var(--sans)}
+p{margin:0 0 1em}
+h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.015em}
+
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:15px;font-weight:500;line-height:1;padding:15px 24px;border-radius:999px;background:var(--tinta);color:var(--papel);text-decoration:none;border:1px solid var(--tinta);cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.btn:hover{background:var(--destaque);border-color:var(--destaque)}
+.btn-linha{background:transparent;color:var(--tinta);border-color:color-mix(in srgb,var(--tinta) 45%,transparent)}
+.btn-linha:hover{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.btn-mini{font-family:var(--sans);font-size:13.5px;font-weight:500;padding:10px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tinta) 35%,transparent);background:transparent;cursor:pointer;transition:background .3s,color .3s}
+.btn-mini:hover{background:var(--tinta);color:var(--papel)}
+
+/* rótulo de sala, como placa de museu */
+.placa{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--destaque);margin-bottom:26px}
+.placa::before{content:"";width:28px;height:1px;background:currentColor}
+.titulo{font-size:clamp(40px,5.4vw,86px);line-height:1.02;font-weight:400}
+.titulo .l{display:block}
+.lead{font-size:clamp(19px,1.5vw,22px);line-height:1.55;max-width:36em;color:var(--suave)}
+.nota{font-family:var(--sans);font-size:13.5px;line-height:1.5;color:var(--suave)}
+
+/* ============ Cabeçalho com desfoque progressivo (M27) ============ */
+.topo{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--margem);color:var(--tinta);transition:color .5s}
+.topo::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:linear-gradient(color-mix(in srgb,var(--papel) 72%,transparent),transparent);-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);opacity:0;transition:opacity .5s,background .5s}
+.topo.rolado::before{opacity:1}
+.topo.escuro{color:var(--papel)}
+.topo.escuro::before{background:linear-gradient(color-mix(in srgb,var(--escuro) 70%,transparent),transparent)}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.mono{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid currentColor;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1}
+.marca-txt{display:flex;flex-direction:column;min-width:0;line-height:1.1}
+.marca-nome{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.marca-sub{font-family:var(--sans);font-size:11.5px;opacity:.7;letter-spacing:.02em}
+.sala-atual{margin:0;font-family:var(--sans);font-size:13px;opacity:.8;white-space:nowrap}
+.sala-atual span{display:inline-block}
+.btn-topo{font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;padding:10px 18px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;transition:background .3s,color .3s}
+.btn-topo:hover{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+
+/* ============ Barra de capítulos + Escolher formato (M27) ============ */
+.capitulos{position:fixed;left:50%;bottom:18px;z-index:55;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--papel) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 10px 40px -12px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--tinta) 12%,transparent);opacity:0;visibility:hidden}
+.cap-trilho{position:relative;display:flex}
+.cap-ind{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:999px;background:var(--tinta);transition:transform .6s var(--curva-sel),width .6s var(--curva-sel),opacity .3s;opacity:0}
+.cap-trilho a{position:relative;z-index:1;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;padding:11px 18px;border-radius:999px;color:var(--tinta);transition:color .45s;white-space:nowrap}
+.cap-trilho a[aria-current="true"]{color:var(--papel)}
+.cap-cta{font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;padding:11px 18px;border-radius:999px;background:var(--destaque);color:var(--papel);white-space:nowrap;overflow:hidden;max-width:260px;transition:max-width .5s var(--curva-sel),padding .5s var(--curva-sel),opacity .4s}
+.capitulos.sem-cta .cap-cta{max-width:0;padding-left:0;padding-right:0;opacity:0}
+
+/* ============ Painel de ensaio ============ */
+.ajustar-btn{position:fixed;left:16px;bottom:18px;z-index:58;font-family:var(--sans);font-size:12.5px;font-weight:500;padding:9px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tinta) 25%,transparent);background:color-mix(in srgb,var(--papel) 85%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--tinta);cursor:pointer;opacity:.75;transition:opacity .3s}
+.ajustar-btn:hover{opacity:1}
+.painel{position:fixed;left:16px;bottom:64px;z-index:70;width:min(340px,calc(100vw - 32px));max-height:calc(100svh - 120px);overflow:auto;padding:20px;border-radius:18px;background:var(--papel);color:var(--tinta);box-shadow:0 30px 80px -20px rgba(0,0,0,.45),0 0 0 1px var(--linha);font-family:var(--sans);font-size:14px}
+.painel[hidden]{display:none}
+.painel h2{font-family:var(--serif);font-size:24px;margin-bottom:4px}
+.painel .nota{margin-bottom:14px}
+.painel fieldset{border:0;padding:0;margin:0 0 16px}
+.painel legend,.painel label.rot{display:block;font-weight:600;font-size:12.5px;margin-bottom:8px}
+.painel input[type=text]{width:100%;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--linha);background:var(--papel-2);color:var(--tinta)}
+.opcoes{display:flex;flex-wrap:wrap;gap:6px}
+.opcoes button{padding:8px 12px;border-radius:999px;border:1px solid var(--linha);background:transparent;cursor:pointer;font-size:13px}
+.opcoes button[aria-pressed="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.cores{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cores label{display:flex;flex-direction:column;gap:4px;font-size:11.5px}
+.cores input{width:100%;height:34px;border:1px solid var(--linha);border-radius:8px;padding:2px;background:transparent;cursor:pointer}
+.painel-acoes{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ============ Entrada: o arco (M14 + travessia) ============ */
+main{position:relative;z-index:2;background:var(--papel);border-radius:0 0 clamp(24px,3vw,44px) clamp(24px,3vw,44px)}
+.abertura{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--papel)}
+.ab-janela{position:absolute;inset:0;z-index:1;will-change:clip-path}
+.ab-janela img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.12);transform-origin:50% 38%;will-change:transform}
+.ab-luz{position:absolute;inset:0;background:var(--papel);opacity:0;pointer-events:none}
+.ab-grade{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4vw;padding:96px var(--margem) 64px;pointer-events:none}
+.ab-texto{pointer-events:auto;max-width:700px}
+.kicker{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--destaque);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.kicker .mono{width:26px;height:26px;font-size:14px}
+.ab-titulo{font-size:clamp(44px,4.7vw,80px);line-height:1;letter-spacing:-.022em;margin-bottom:24px}
+.ab-titulo .l{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ab-titulo .l>span{display:block}
+.ab-apoio{font-size:clamp(19px,1.45vw,22px);line-height:1.5;max-width:30em;color:var(--suave);margin-bottom:28px;font-style:italic}
+.ab-acoes{display:flex;gap:12px;flex-wrap:wrap}
+.ab-arco{justify-self:center;width:min(30vw,430px);height:min(68vh,640px);position:relative}
+.ab-arco::after{content:"";position:absolute;inset:-14px;border:1px solid color-mix(in srgb,var(--metal-escuro) 70%,transparent);border-radius:999px 999px 0 0}
+.ab-planta{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 var(--margem);opacity:0;visibility:hidden;pointer-events:none}
+.ab-planta .placa{justify-content:center}
+.ab-planta .placa::after{content:"";width:28px;height:1px;background:currentColor}
+.planta-tit{font-size:clamp(40px,5vw,80px);line-height:1;margin:0 0 clamp(28px,4vw,56px)}
+.planta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,200px));gap:0;border-top:1px solid var(--linha)}
+.planta li{padding:18px 18px 4px;text-align:left;border-left:1px solid var(--linha);font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.2vw,34px);color:var(--tinta);line-height:1.2}
+.planta li:first-child{border-left:0}
+.planta li b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:26px;color:var(--tinta);margin-bottom:4px}
+.ab-legenda{position:absolute;right:var(--margem);bottom:28px;z-index:2;font-family:var(--sans);font-size:12px;color:var(--suave);text-align:right;line-height:1.4}
+.ab-dica{position:absolute;left:var(--margem);bottom:28px;z-index:2;font-family:var(--sans);font-size:13px;color:var(--suave);display:flex;align-items:center;gap:10px;margin:0}
+.ab-dica i{display:block;width:1px;height:30px;background:currentColor;transform-origin:top;animation:dica 2.4s ease-in-out infinite}
+@keyframes dica{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ Salas ============ */
+.sala{position:relative;padding:clamp(96px,13vw,180px) var(--margem);overflow-x:clip}
+.juntos-grade>*,.pilares>*,.ritual-cab>*,.passos>*,.sala-cab>*,.obra-grade>*,.kit>*,.carta-sala>*,.jornada-cab>*,.jornada>*,.ritual-grade>*,.enc-detalhe>*,.formatos-grade>*,.faq-grade>*{min-width:0}
+.sala-cab{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end;margin-bottom:clamp(48px,6vw,88px)}
+.sala-cab .lead{margin:0}
+.corredor{height:28vh;background:linear-gradient(var(--papel),var(--escuro))}
+.corredor.volta{background:linear-gradient(var(--escuro),var(--papel))}
+
+/* Sala I: a obra */
+.obra-grade{display:grid;grid-template-columns:.95fr 1.05fr;gap:6vw;align-items:center}
+.obra-quadro{position:relative}
+.obra-quadro .janela{border-radius:999px 999px 6px 6px;overflow:hidden;aspect-ratio:4/5;background:var(--papel-3)}
+.obra-quadro img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.etq{font-family:var(--sans);font-size:12.5px;line-height:1.45;color:var(--suave);margin-top:14px;max-width:34em}
+.etq strong{color:var(--tinta);font-weight:600}
+.ficha{border-top:1px solid var(--linha);margin:0}
+.ficha div{display:grid;grid-template-columns:11em 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--linha)}
+.ficha dt{font-family:var(--sans);font-size:13.5px;color:var(--suave);padding-top:4px}
+.ficha dd{margin:0;font-size:21px;line-height:1.35}
+.obra-nome{font-size:clamp(56px,7vw,112px);line-height:.95;font-style:italic;margin:6px 0 10px}
+.obra-autor{font-size:22px;color:var(--suave);margin-bottom:34px}
+
+/* Galeria presa com rolagem lateral */
+.galeria{position:relative;background:var(--escuro);color:var(--papel);overflow:hidden}
+.gal-pin{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative}
+.gal-trilho{display:flex;align-items:center;gap:clamp(48px,7vw,120px);padding:0 var(--margem);width:max-content;will-change:transform}
+.gal-intro{flex:none;width:min(440px,78vw)}
+.gal-intro .placa{color:var(--metal)}
+.gal-intro h2{font-size:clamp(40px,4.6vw,72px);line-height:1.02;margin-bottom:24px}
+.gal-intro p{color:color-mix(in srgb,var(--papel) 75%,transparent);font-size:19px}
+.quadro{flex:none;margin:0;display:flex;gap:28px;align-items:flex-end}
+.moldura{position:relative;height:min(64vh,600px);padding:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--metal) 90%,#fff),var(--metal-escuro) 45%,var(--metal) 70%,color-mix(in srgb,var(--metal) 60%,#000));box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.moldura .tela{position:relative;height:100%;overflow:hidden;background:#000}
+.moldura img{height:100%;width:auto;max-width:none}
+.moldura .apagado{position:absolute;inset:0;background:var(--escuro-2);opacity:.82;pointer-events:none}
+.etiqueta{width:262px;font-family:var(--sans);font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--papel) 78%,transparent);padding-bottom:8px}
+.etiqueta .et-n{display:block;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--metal);margin-bottom:8px}
+.etiqueta strong{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;color:var(--papel);margin-bottom:2px}
+.etiqueta .aut{display:block;font-family:var(--serif);font-size:18px;color:var(--papel);margin-bottom:12px}
+.etiqueta hr{border:0;border-top:1px solid color-mix(in srgb,var(--papel) 25%,transparent);margin:12px 0}
+.etiqueta small{display:block;font-size:11.5px;opacity:.75}
+.quadro.velado .tela img{filter:grayscale(.2)}
+.gal-rodape{position:absolute;left:var(--margem);right:var(--margem);bottom:clamp(76px,9vh,96px);display:flex;align-items:center;gap:16px;font-family:var(--sans);font-size:12.5px;color:color-mix(in srgb,var(--papel) 60%,transparent)}
+.gal-barra{flex:1;height:1px;background:color-mix(in srgb,var(--papel) 18%,transparent);position:relative}
+.gal-barra i{position:absolute;inset:0;background:var(--metal);transform:scaleX(0);transform-origin:left}
+
+/* Sala II: o kit (M17) */
+.kit{display:grid;grid-template-columns:minmax(260px,.42fr) 1fr;gap:4vw;align-items:center}
+.kit-controles{display:flex;flex-direction:column;gap:22px}
+.pilulas{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pilula{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-size:15px;font-weight:500;padding:12px 20px 12px 12px;border-radius:999px;border:1px solid var(--linha);background:var(--papel);cursor:pointer;transition:background .45s var(--curva-sel),color .45s,border-color .45s}
+.pilula .mais{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--papel-2);font-size:16px;line-height:1;transition:transform .5s var(--curva-sel),background .45s}
+.pilula[aria-pressed="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.pilula[aria-pressed="true"] .mais{transform:rotate(45deg);background:color-mix(in srgb,var(--papel) 18%,transparent)}
+.legenda-kit{min-height:230px;padding:24px 26px;border-radius:20px;background:var(--papel-2)}
+.legenda-kit h3{font-size:30px;margin-bottom:8px}
+.legenda-kit p{font-size:18px;color:var(--suave);margin-bottom:16px}
+.legenda-kit .acoes{display:flex;gap:8px;flex-wrap:wrap}
+.legenda-kit .credito{font-family:var(--sans);font-size:11.5px;color:var(--suave);margin:14px 0 0;opacity:.85}
+.palco{position:relative;height:clamp(520px,44vw,660px);border-radius:28px;background:radial-gradient(120% 90% at 50% 20%,var(--papel),var(--papel-3));overflow:hidden;isolation:isolate}
+.palco::after{content:"";position:absolute;left:8%;right:8%;bottom:9%;height:1px;background:var(--linha);z-index:-1}
+.palco-dica{position:absolute;left:24px;bottom:18px;margin:0;font-family:var(--sans);font-size:12px;color:var(--suave)}
+.kit-obj{position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kit-obj.em-foco{cursor:default}
+.kit-obj[data-obj="moeda"]{cursor:grab}
+.obj-in{position:relative;width:100%;height:100%}
+
+/* livro em CSS 3D */
+.livro{position:relative;width:100%;aspect-ratio:1/1.45;perspective:1800px;container-type:inline-size}
+.livro .rot{position:absolute;inset:0;font-size:6.2cqw;transform-style:preserve-3d;transform:rotateY(-16deg) rotateX(4deg);transition:transform 1s var(--curva-sel)}
+.livro.aberto .rot{transform:rotateY(0) rotateX(7deg)}
+.livro .miolo{position:absolute;inset:1.5% 0 1.5% 0;border-radius:0 3px 3px 0;background:color-mix(in srgb,var(--papel) 92%,#fff);box-shadow:inset 6px 0 14px -8px rgba(0,0,0,.35),3px 3px 0 -1px var(--papel-3),5px 5px 0 -2px var(--papel-2),6px 8px 18px -6px rgba(0,0,0,.4)}
+.livro .folha{position:absolute;inset:1.5% 0 1.5% 0;transform-origin:left center;transform-style:preserve-3d}
+.livro .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.livro .verso{transform:rotateY(180deg)}
+.livro .capa{inset:0;transition:transform 1.1s var(--curva-sel);z-index:3}
+.livro.aberto .capa{transform:rotateY(-178deg)}
+.capa .frente{border-radius:2px 5px 5px 2px;background:var(--tinta);color:var(--metal);box-shadow:inset 4px 0 0 color-mix(in srgb,#000 30%,transparent),0 12px 30px -10px rgba(0,0,0,.55)}
+.capa .frente::before{content:"";position:absolute;inset:0;background:url("imagens/09_texturas/couro-marrom.jpg") center/cover;mix-blend-mode:soft-light;opacity:.55}
+.capa .quadro-capa{position:absolute;inset:7% 9%;border:1px solid color-mix(in srgb,var(--metal) 80%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:12% 6% 9%}
+.capa .quadro-capa::before{content:"";position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--metal) 35%,transparent)}
+.capa .c-autor{font-family:var(--sans);font-size:.6em;letter-spacing:.12em}
+.capa .c-titulo{font-style:italic;font-size:2.2em;line-height:1}
+.capa .c-arco{width:34%;aspect-ratio:1/1.3;border:1px solid currentColor;border-radius:999px 999px 0 0;opacity:.8}
+.capa .c-ed{font-family:var(--sans);font-size:.52em;letter-spacing:.06em;opacity:.85}
+.capa .verso,.pagina{background:color-mix(in srgb,var(--papel) 92%,#fff);color:var(--tinta)}
+.capa .verso{border-radius:5px 0 0 5px;box-shadow:inset -8px 0 16px -10px rgba(0,0,0,.35)}
+.pagina{position:absolute;inset:0;padding:12% 11% 14%;font-size:.74em;line-height:1.5;display:flex;flex-direction:column}
+.pagina .cab{font-family:var(--sans);font-size:.85em;opacity:.55;text-align:center;margin-bottom:8%}
+.pagina .txt{flex:1;background:repeating-linear-gradient(transparent 0 .74em,color-mix(in srgb,var(--tinta) 16%,transparent) .74em .98em,transparent .98em 1.36em);-webkit-mask-image:linear-gradient(90deg,#000 82%,rgba(0,0,0,.6));mask-image:linear-gradient(90deg,#000 82%,rgba(0,0,0,.6))}
+.pagina .cit{font-style:italic;font-size:1.25em;line-height:1.35;margin-bottom:8%}
+.pagina .pn{text-align:center;font-family:var(--sans);font-size:.85em;margin-top:6%}
+.pagina.guarda{align-items:center;justify-content:center;text-align:center;gap:6%;background:var(--papel-2)}
+.pagina.guarda .mono{width:2.6em;height:2.6em;font-size:1.5em}
+.pagina.fim .pare{font-style:italic;font-size:1.7em;color:var(--destaque);margin-top:10%}
+.pagina.reservada .txt{filter:blur(2px);opacity:.5}
+.pagina.reservada .selo-res{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);font-family:var(--sans);font-size:1em;font-weight:600;padding:.6em 1em;border:1px solid var(--metal-escuro);color:var(--metal-escuro);background:color-mix(in srgb,var(--papel) 90%,transparent);white-space:nowrap}
+.fita{position:absolute;left:-3%;top:-4%;width:9%;height:60%;background:var(--destaque);clip-path:polygon(0 0,100% 0,100% 100%,50% 90%,0 100%);transform:translateZ(1px);opacity:0;transition:opacity .4s}
+.livro.no-fim .fita{opacity:1}
+
+/* carta fechada (miniatura) */
+.env-mini{position:relative;width:100%;aspect-ratio:1/.68;border-radius:4px;background:color-mix(in srgb,var(--papel) 88%,#fff) url("imagens/09_texturas/papel-envelhecido-bege.jpg") center/cover;box-shadow:0 18px 30px -14px rgba(0,0,0,.45);transform:rotate(-3deg)}
+.env-mini::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 49.6%,color-mix(in srgb,var(--tinta) 18%,transparent) 50%,transparent 50.6%),linear-gradient(20deg,transparent 49.6%,color-mix(in srgb,var(--tinta) 18%,transparent) 50%,transparent 50.6%);background-size:100% 60%;background-repeat:no-repeat}
+.env-mini .sinete{position:absolute;left:50%;top:58%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.sinete{display:grid;place-items:center;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--destaque) 70%,#fff),var(--destaque) 45%,color-mix(in srgb,var(--destaque) 70%,#000));box-shadow:0 3px 6px rgba(0,0,0,.35),inset 0 0 0 3px color-mix(in srgb,var(--destaque) 80%,#000);color:color-mix(in srgb,var(--destaque) 55%,#000);font-family:var(--serif);font-style:italic;container-type:inline-size}
+.sinete span{font-size:52cqw;line-height:1;text-shadow:0 1px 0 color-mix(in srgb,var(--destaque) 60%,#fff)}
+
+/* marcador */
+.marcador{position:relative;width:100%;aspect-ratio:1/3.3;border-radius:3px 3px 0 0;background:var(--tinta);color:var(--metal);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22% 0 30%;box-shadow:0 18px 30px -12px rgba(0,0,0,.5);clip-path:polygon(0 0,100% 0,100% 100%,50% 93%,0 100%);container-type:inline-size}
+.marcador::before{content:"";position:absolute;inset:6% 10% 12%;border:1px solid color-mix(in srgb,var(--metal) 65%,transparent);border-radius:999px 999px 0 0}
+.marcador .mono{width:58cqw;height:58cqw;font-size:32cqw;border-color:color-mix(in srgb,var(--metal) 70%,transparent)}
+.marcador .vert{writing-mode:vertical-rl;transform:rotate(180deg);font-size:24cqw;font-style:italic;white-space:nowrap;max-height:56%;overflow:hidden;text-overflow:ellipsis}
+.marcador .pare{font-family:var(--sans);font-size:13cqw;letter-spacing:.06em;text-align:center;line-height:1.3}
+
+/* moeda (M05 + arrasto) */
+.moeda{position:relative;width:100%;aspect-ratio:1;perspective:1100px}
+.moeda-corpo{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.moeda .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#6b5236;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 6px 6px 20px rgba(255,255,255,.15),inset -10px -12px 24px rgba(0,0,0,.35)}
+.moeda .face img{position:absolute;left:50%;top:50%;width:131%;height:131%;max-width:none;object-fit:cover;transform:translate(-50.6%,-50%)}
+.moeda .face.verso img{transform:translate(-50.9%,-50.2%)}
+.moeda .borda{position:absolute;inset:.4%;border-radius:50%;background:linear-gradient(90deg,#4a3824,#9c7b52 40%,#5a4329)}
+.moeda .sombra{position:absolute;left:12%;right:12%;bottom:-10%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);transform:translateZ(-40px)}
+
+/* Sala III: a carta (M04 + M11) */
+.carta-sala{display:grid;grid-template-columns:.9fr 1.1fr;gap:5vw;align-items:center}
+.carta-cena{position:relative;height:clamp(640px,62vw,800px);display:grid;place-items:center;perspective:1400px}
+.halo{position:absolute;left:50%;top:50%;width:min(720px,92vw);aspect-ratio:1;margin:calc(min(720px,92vw) / -2) 0 0 calc(min(720px,92vw) / -2);border-radius:50%;background:conic-gradient(from 0deg,transparent,color-mix(in srgb,var(--metal) 80%,transparent),color-mix(in srgb,var(--metal) 30%,#fff),transparent 65%);-webkit-mask:radial-gradient(circle,transparent 56%,#000 58%,#000 62%,transparent 65%);mask:radial-gradient(circle,transparent 56%,#000 58%,#000 62%,transparent 65%);filter:blur(3px);opacity:.0;pointer-events:none}
+.env{position:relative;width:min(540px,84vw);aspect-ratio:1.45;transform-style:preserve-3d}
+.env>*{position:absolute}
+.env-fundo{inset:0;border-radius:6px;background:color-mix(in srgb,var(--papel-3) 80%,var(--destaque));box-shadow:0 40px 70px -30px rgba(0,0,0,.55)}
+.env-frente{inset:0;border-radius:6px;background:color-mix(in srgb,var(--papel) 88%,#fff) url("imagens/09_texturas/papel-envelhecido-bege.jpg") center/cover;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3}
+.env-frente::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.7%,color-mix(in srgb,var(--tinta) 14%,transparent) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.7%,color-mix(in srgb,var(--tinta) 14%,transparent) 50%,transparent 50.4%)}
+.env-aba{left:0;right:0;top:0;height:60%;transform-origin:50% 0;z-index:4;transform-style:preserve-3d}
+.env-aba .a-f,.env-aba .a-v{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env-aba .a-f{background:color-mix(in srgb,var(--papel) 82%,#fff) url("imagens/09_texturas/papel-envelhecido-bege.jpg") center top/cover;filter:brightness(.97);box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.env-aba .a-v{background:color-mix(in srgb,var(--papel-3) 70%,var(--destaque));transform:rotateY(180deg) rotateZ(180deg);clip-path:polygon(0 100%,100% 100%,50% 0)}
+.lacre{position:absolute;left:41.5%;top:47.7%;width:17%;aspect-ratio:1;z-index:6;padding:0;border:0;background:none;cursor:pointer}
+.lacre .sinete{width:100%;height:100%;transition:transform .4s}
+.lacre:hover .sinete{transform:scale(1.06) rotate(-4deg)}
+.lacre-dica{position:absolute;left:50%;top:calc(60% + 15%);transform:translateX(-50%);z-index:6;font-family:var(--sans);font-size:13px;color:var(--suave);white-space:nowrap;margin:0;pointer-events:none}
+.carta-folha{left:5%;right:5%;top:6%;height:84%;z-index:2;transform-style:preserve-3d}
+.cf-sup,.cf-inf{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--papel) 85%,#fff) url("imagens/09_texturas/papel-envelhecido-bege.jpg") center/cover;padding:6% 8%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cf-sup{top:0;height:100%;border-radius:3px 3px 0 0;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.cf-inf{top:100%;height:100%;transform-origin:50% 0;transform:rotateX(180deg);border-radius:0 0 3px 3px;box-shadow:0 30px 50px -24px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:space-between}
+.carta-tag{font-family:var(--sans);font-size:12px;color:var(--destaque);display:flex;justify-content:space-between;margin-bottom:6%}
+.pergunta{font-size:clamp(22px,2.3vw,32px);line-height:1.2;font-style:italic;margin:0}
+.p2{opacity:0;filter:blur(10px)}
+.carta-rodape{font-family:var(--sans);font-size:12px;color:var(--suave);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.carta-texto .lista-carta{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--linha)}
+.lista-carta li{display:grid;grid-template-columns:2.2em 1fr;padding:14px 0;border-bottom:1px solid var(--linha);font-size:18px}
+.lista-carta li span{font-style:italic;color:var(--destaque)}
+
+/* Sala IV: a jornada */
+.jornada-cab{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:end;margin-bottom:clamp(48px,6vw,80px)}
+.jornada-foto{aspect-ratio:4/3;border-radius:999px 999px 8px 8px;overflow:hidden;background:var(--papel-3)}
+.jornada-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.jornada{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,64px);align-items:start}
+.cal-topo{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.cal-topo h3{font-size:26px}
+.calendario{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-sem{grid-column:1/-1;font-family:var(--sans);font-size:12px;color:var(--suave);padding:10px 2px 2px}
+.dia{position:relative;min-height:78px;padding:9px 10px;border-radius:12px;border:1px solid var(--linha);background:var(--papel);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:background .4s,border-color .4s,color .4s,transform .3s}
+.dia:hover{border-color:var(--tinta)}
+.dia .n{font-size:22px;line-height:1}
+.dia .pp{font-family:var(--sans);font-size:11px;color:var(--suave);line-height:1.2}
+.dia .marca-dia{position:absolute;top:9px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--destaque)}
+.dia.passou{background:var(--papel-2)}
+.dia.passou .n{color:var(--tinta)}
+.dia.sel{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.dia.sel .pp{color:color-mix(in srgb,var(--papel) 70%,transparent)}
+.dia.vespera{grid-column:span 2}
+.dia.encontro{grid-column:span 5;background:color-mix(in srgb,var(--metal) 40%,var(--papel));border-color:var(--metal-escuro)}
+.dia.encontro.sel{background:var(--destaque);border-color:var(--destaque)}
+.dia.leu{box-shadow:inset 0 -4px 0 var(--tinta)}
+.dia.atrasado{background:repeating-linear-gradient(135deg,var(--papel) 0 6px,var(--papel-2) 6px 12px)}
+.dia.resumo-alvo{border-color:var(--destaque);border-width:2px}
+.dia.voce::after{content:"você";position:absolute;bottom:8px;right:8px;font-family:var(--sans);font-size:10px;font-weight:600;color:var(--destaque)}
+.dia.grupo::before{content:"grupo";position:absolute;top:8px;right:8px;font-family:var(--sans);font-size:10px;font-weight:600;color:var(--suave)}
+.dia-painel{position:sticky;top:110px;padding:28px;border-radius:22px;background:var(--papel-2);min-height:380px}
+.dp-dia{font-family:var(--sans);font-size:13px;color:var(--destaque);margin-bottom:8px}
+.dia-painel h3{font-size:32px;line-height:1.1;margin-bottom:22px}
+.dia-painel dl{margin:0}
+.dia-painel dt{font-family:var(--sans);font-size:12.5px;color:var(--suave);margin-top:16px}
+.dia-painel dd{margin:4px 0 0;font-size:18px;line-height:1.45}
+.legenda-cal{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-family:var(--sans);font-size:12px;color:var(--suave)}
+.legenda-cal span{display:inline-flex;align-items:center;gap:6px}
+.legenda-cal i{width:10px;height:10px;border-radius:3px;display:inline-block;border:1px solid var(--linha)}
+
+/* Sala V: as últimas dez páginas */
+.ritual{position:relative;background:var(--papel-2);overflow-x:clip}
+.ritual-pin{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px var(--margem) 96px}
+.ritual .titulo{font-size:clamp(38px,4.4vw,72px)}
+.ritual-grade{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:end;margin-bottom:clamp(20px,3vw,40px)}
+.contador{font-size:clamp(100px,11.5vw,190px);margin-bottom:.12em;line-height:.8;letter-spacing:-.04em;font-variant-numeric:oldstyle-nums proportional-nums;white-space:nowrap}
+.contador small{font-size:.22em;letter-spacing:0;color:var(--suave);font-style:italic;margin-left:.2em}
+.contador-rot{font-family:var(--sans);font-size:13px;color:var(--suave);margin-bottom:10px}
+.estado-pag{font-size:clamp(20px,1.7vw,25px);line-height:1.3;min-height:2.6em;margin:0;max-width:24em}
+.estado-pag.travou{color:var(--destaque)}
+.regua{position:relative;padding:34px 0 18px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.regua-trilho{display:flex;gap:10px;height:72px;align-items:stretch}
+.r-main{position:relative;flex:230;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--tinta) 22%,transparent) 0 1px,transparent 1px 4px);border-radius:2px}
+.r-lidas{position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--tinta) 0 1.4px,transparent 1.4px 4px);transform-origin:left;transform:scaleX(0)}
+.r-final{position:relative;flex:10;min-width:34px;background:repeating-linear-gradient(90deg,var(--metal-escuro) 0 1.4px,transparent 1.4px 4px);border-radius:2px;transition:box-shadow .6s,background .6s}
+.r-final.brilha{background:repeating-linear-gradient(90deg,var(--destaque) 0 1.6px,transparent 1.6px 4px);box-shadow:0 0 0 6px color-mix(in srgb,var(--metal) 45%,transparent)}
+.r-final .r-cad{position:absolute;right:-2px;top:-30px;font-family:var(--sans);font-size:11px;color:var(--suave);white-space:nowrap}
+.marcador-ctl{position:absolute;top:18px;left:0;width:34px;height:104px;margin-left:-17px;padding:0;border:0;background:none;cursor:grab;z-index:2;touch-action:none}
+.marcador-ctl:active{cursor:grabbing}
+.marcador-ctl .fita-ctl{position:absolute;left:11px;top:0;width:12px;height:100%;background:var(--destaque);clip-path:polygon(0 0,100% 0,100% 100%,50% 90%,0 100%);box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.marcador-ctl .pega{position:absolute;left:0;top:-6px;width:34px;height:34px;border-radius:50%;background:var(--destaque);color:var(--papel);display:grid;place-items:center;font-family:var(--sans);font-size:11px;font-weight:600;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.marcador-ctl.trava .fita-ctl,.marcador-ctl.trava .pega{animation:trava .45s}
+@keyframes trava{20%{transform:translateX(5px)}40%{transform:translateX(-4px)}60%{transform:translateX(3px)}80%{transform:translateX(-2px)}}
+.regua-escala{display:flex;justify-content:space-between;font-family:var(--sans);font-size:11.5px;color:var(--suave);margin-top:12px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:clamp(20px,2.5vw,36px);list-style:none;padding:0}
+.tres li{border-top:1px solid var(--linha);padding-top:14px;font-size:18px;line-height:1.4;opacity:.35;transition:opacity .6s}
+.tres li.on{opacity:1}
+.tres li b{display:block;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--destaque);margin-bottom:6px}
+
+/* Sala VI: o encontro (M10 + M14) */
+.encontro{position:relative;background:var(--escuro);color:var(--papel);overflow-x:clip}
+.enc-pin{position:relative;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.enc-quadro{position:absolute;inset:0;will-change:clip-path}
+.enc-quadro img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;will-change:transform}
+.enc-veu{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--escuro-2) 40%,transparent),var(--escuro-2));opacity:0}
+.enc-linhas{position:relative;z-index:2;text-align:center;padding:0 var(--margem);max-width:1000px}
+.enc-linhas .placa{justify-content:center;color:var(--metal)}
+.enc-linhas .placa::after{content:"";width:28px;height:1px;background:currentColor}
+.enc-linhas .fr{font-size:clamp(28px,3.6vw,56px);line-height:1.12;margin:0 0 .35em;opacity:0}
+.enc-linhas .fr.it{font-style:italic}
+.enc-linhas .placa{margin-bottom:30px;opacity:0}
+.enc-etq{position:absolute;right:var(--margem);bottom:clamp(76px,9vh,96px);z-index:2;font-family:var(--sans);font-size:11.5px;color:color-mix(in srgb,var(--papel) 65%,transparent);text-align:right;max-width:280px}
+.enc-detalhe{display:grid;grid-template-columns:.7fr 1.3fr;gap:6vw;align-items:center;padding:clamp(90px,11vw,150px) var(--margem)}
+.retrato{position:relative;margin:0}
+.retrato .oval{aspect-ratio:3/4;border-radius:50%;padding:12px;background:linear-gradient(135deg,var(--metal),var(--metal-escuro) 50%,var(--metal))}
+.retrato .oval div{width:100%;height:100%;border-radius:50%;background:color-mix(in srgb,var(--papel) 55%,var(--escuro)) url("imagens/09_texturas/linho-bege.jpg") center/cover;background-blend-mode:multiply;display:grid;place-items:center;text-align:center;padding:20%}
+.retrato .oval span{font-family:var(--sans);font-size:13px;color:var(--escuro-2);line-height:1.4;background:color-mix(in srgb,var(--papel) 70%,transparent);padding:6px 12px;border-radius:999px}
+.retrato figcaption{font-family:var(--sans);font-size:12.5px;color:color-mix(in srgb,var(--papel) 65%,transparent);text-align:center;margin-top:14px}
+.enc-texto h2{margin-bottom:24px}
+.enc-texto .lead{color:color-mix(in srgb,var(--papel) 75%,transparent)}
+.passos-enc{list-style:none;padding:0;margin:32px 0 0;counter-reset:p}
+.passos-enc li{display:grid;grid-template-columns:3em 1fr;gap:8px;padding:18px 0;border-top:1px solid color-mix(in srgb,var(--papel) 18%,transparent);font-size:19px;counter-increment:p}
+.passos-enc li::before{content:counter(p, upper-roman);font-style:italic;color:var(--metal)}
+
+/* Sala VII: formatos (M19) */
+.formatos-grade{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center}
+.vitrine{position:relative;aspect-ratio:1/1;max-height:78vh;width:100%;border-radius:30px;overflow:hidden;background:var(--papel-3) url("imagens/09_texturas/linho-bege.jpg") center/cover;will-change:clip-path}
+.vitrine::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 35%,transparent,color-mix(in srgb,var(--tinta) 30%,transparent))}
+.cena{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .83s var(--curva-sel),visibility .83s}
+.cena.ativa{opacity:1;visibility:visible}
+.peca{position:absolute}
+.cena-fisico .p-livro{left:12%;top:16%;width:30%}
+.cena-fisico .p-livro .livro .rot{transform:rotateY(-24deg) rotateX(8deg) rotateZ(-4deg)}
+.cena-fisico .p-carta{left:46%;top:18%;width:40%}
+.cena-fisico .p-marc{left:42%;top:52%;width:8%}
+.cena-fisico .p-moeda{left:60%;top:56%;width:25%}
+.cena-fisico .p-moeda .moeda{filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
+.coin-plana{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),inset -8px -10px 20px rgba(0,0,0,.3)}
+.coin-plana img{position:absolute;left:50%;top:50%;width:131%;height:131%;max-width:none;object-fit:cover;transform:translate(-50.6%,-50%)}
+.cartao{background:var(--papel);border-radius:14px;padding:16px 18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);font-size:15px;line-height:1.35}
+.cartao .ct{font-family:var(--sans);font-size:11.5px;color:var(--destaque);margin-bottom:6px;display:block}
+.cena-digital .p-foto{left:9%;top:12%;width:44%;transform:rotate(-3deg)}
+.cena-digital .p-foto .f{aspect-ratio:4/5;overflow:hidden;border-radius:6px;border:8px solid var(--papel);box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.cena-digital .p-foto img{width:100%;height:100%;object-fit:cover}
+.cena-digital .p-foto .cap{font-family:var(--sans);font-size:12px;background:var(--papel);display:inline-block;padding:4px 10px;border-radius:999px;margin-top:-14px;position:relative;margin-left:12px}
+.cena-digital .p-c1{left:52%;top:14%;width:38%}
+.cena-digital .p-c2{left:56%;top:44%;width:34%}
+.cena-digital .p-c3{left:16%;top:70%;width:46%}
+.cena-digital .p-c1 i{font-size:17px}
+.mini-sem{display:flex;gap:4px;margin-top:8px}
+.mini-sem b{flex:1;height:22px;border-radius:4px;background:var(--papel-2);font-family:var(--sans);font-size:10px;font-weight:500;display:grid;place-items:center}
+.mini-sem b.h{background:var(--tinta);color:var(--papel)}
+.selecao .placa{margin-bottom:18px}
+.seletor{position:relative;display:flex;gap:28px;margin:28px 0 26px}
+.seletor button{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--suave);transition:color .83s var(--curva-sel)}
+.seletor button[aria-checked="true"]{color:var(--tinta)}
+.amostra{width:52px;height:52px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.amostra-digital{background:conic-gradient(from 210deg,var(--papel) 0 50%,var(--papel-3) 0);border:1px solid var(--linha)}
+.amostra-fisico{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--metal) 60%,#fff),var(--metal) 45%,var(--metal-escuro))}
+.sel-ind{position:absolute;left:-6px;top:-6px;width:64px;height:64px;border-radius:50%;border:1.5px solid var(--tinta);transform:translateX(var(--x,0));transition:transform .83s var(--curva-sel);pointer-events:none}
+.f-nome{font-size:clamp(48px,5vw,80px);line-height:1;margin-bottom:10px;font-style:italic}
+.f-frase{font-size:21px;color:var(--suave);max-width:26em;min-height:3em}
+.recebe{list-style:none;padding:0;margin:22px 0 28px;border-top:1px solid var(--linha)}
+.recebe li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:18px}
+.recebe li span{font-family:var(--sans);font-size:12.5px;color:var(--suave);white-space:nowrap}
+.recebe li.so-fisico{color:var(--tinta)}
+.recebe li.fora{color:color-mix(in srgb,var(--tinta) 38%,transparent);text-decoration:line-through;text-decoration-thickness:1px}
+.resultado{margin-top:22px;padding:22px 24px;border-radius:18px;background:var(--tinta);color:var(--papel)}
+.resultado[hidden]{display:none}
+.resultado h3{font-size:26px;margin-bottom:8px}
+.resultado p{font-size:17px;color:color-mix(in srgb,var(--papel) 80%,transparent);margin-bottom:10px}
+.resultado ol{margin:10px 0 14px;padding-left:1.2em;font-size:16.5px;color:color-mix(in srgb,var(--papel) 88%,transparent)}
+.resultado .nota{color:color-mix(in srgb,var(--papel) 65%,transparent)}
+.resultado .btn-mini{border-color:color-mix(in srgb,var(--papel) 40%,transparent)}
+.resultado .btn-mini:hover{background:var(--papel);color:var(--tinta)}
+
+/* Sala VIII: perguntas */
+.faq-grade{display:grid;grid-template-columns:.8fr 1.2fr;gap:5vw;align-items:start}
+.faq-lista{border-top:1px solid var(--linha)}
+.faq-item{border-bottom:1px solid var(--linha)}
+.faq-item h3{margin:0}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;background:none;border:0;padding:24px 0;cursor:pointer;font-family:var(--serif);font-size:clamp(21px,1.8vw,26px);line-height:1.25}
+.faq-q i{flex:none;position:relative;width:22px;height:22px}
+.faq-q i::before,.faq-q i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .5s var(--curva-sel)}
+.faq-q i::after{transform:rotate(90deg)}
+.faq-q[aria-expanded="true"] i::after{transform:rotate(0)}
+.faq-r{height:0;overflow:hidden}
+.faq-r p{padding:0 3em 26px 0;font-size:19px;color:var(--suave);margin:0}
+
+/* Rodapé em cortina (M28) */
+.rodape{position:sticky;bottom:0;z-index:1;min-height:82vh;background:var(--escuro-2);color:var(--papel);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.rodape::before{content:"";position:absolute;inset:0;background:url("imagens/09_texturas/marmore-preto-veios.jpg") center/cover;opacity:.35;mix-blend-mode:luminosity}
+.rod-dentro{position:relative;padding:clamp(120px,14vw,200px) var(--margem) 110px}
+.rod-titulo{font-size:clamp(64px,10vw,168px);line-height:.92;letter-spacing:-.03em;font-style:italic;margin-bottom:36px}
+.rod-linha{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;border-top:1px solid color-mix(in srgb,var(--papel) 20%,transparent);padding-top:28px}
+.rod-marca{display:flex;align-items:center;gap:14px;font-size:24px}
+.rod-marca .mono{border-color:var(--metal);color:var(--metal)}
+.rodape .btn{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+.rodape .btn:hover{background:var(--metal);border-color:var(--metal)}
+.creditos{margin-top:28px;font-family:var(--sans);font-size:12px;color:color-mix(in srgb,var(--papel) 55%,transparent);max-width:980px;line-height:1.6}
+.creditos summary{cursor:pointer;color:color-mix(in srgb,var(--papel) 75%,transparent)}
+
+/* ============ Rodada 2: copy real ============ */
+/* etiqueta dos blocos que não estão na copy */
+.extra-tag{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:500;line-height:1.2;color:var(--destaque);background:var(--papel);border:1px dashed var(--destaque);border-radius:4px;padding:4px 8px;white-space:nowrap;z-index:7}
+.extra-tag.canto{position:absolute;top:84px;right:var(--margem)}
+.vitrine .extra-tag{position:absolute;top:14px;right:14px}
+.ab-planta .extra-tag{margin-bottom:22px}
+.titulo-m{font-size:clamp(38px,4.3vw,70px);line-height:1.04}
+/* abertura: os três números da temporada */
+.ab-numeros{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px;border-top:1px solid var(--linha)}
+.ab-numeros li{padding:14px 16px 0 0;font-family:var(--sans);font-size:13.5px;line-height:1.35;color:var(--suave)}
+.ab-numeros li+li{padding-left:16px;border-left:1px solid var(--linha)}
+.ab-numeros b{display:block;font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;color:var(--tinta);margin-bottom:6px}
+/* Sala I */
+.texto-sala{margin-top:30px;max-width:34em}
+.texto-sala p{font-size:clamp(19px,1.4vw,21px);line-height:1.6;color:var(--suave)}
+.texto-sala .fecho{color:var(--tinta);font-size:clamp(22px,1.9vw,28px);line-height:1.3;margin:30px 0 0;padding-top:24px;border-top:1px solid var(--linha)}
+.fecho strong{font-weight:600}
+.obra-quadro .janela{background:#000}
+/* Sala II: pilares em nichos */
+.pilares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,52px)}
+.pilar .nicho{aspect-ratio:3/4;border-radius:999px 999px 6px 6px;overflow:hidden;background:#111;margin-bottom:26px}
+.pilar .nicho img{width:100%;height:100%;object-fit:cover}
+.pilar h3{font-size:clamp(26px,2.2vw,34px);line-height:1.1;margin-bottom:12px}
+.pilar p{font-size:18px;line-height:1.55;color:var(--suave);max-width:24em;margin:0}
+/* Sala III: sala escura com o retrato */
+.sala.escura{background:var(--escuro);color:var(--papel)}
+.sala.escura .placa{color:var(--metal)}
+.juntos-grade{display:grid;grid-template-columns:.7fr 1.3fr;gap:6vw;align-items:center}
+.juntos-texto .lead{color:color-mix(in srgb,var(--papel) 76%,transparent);margin-top:22px;margin-bottom:0}
+.assina{display:flex;align-items:center;gap:14px;font-style:italic;font-size:clamp(20px,1.6vw,24px);color:var(--metal);margin:34px 0 0}
+.assina::before{content:"";width:40px;height:1px;background:currentColor;flex:none}
+/* Sala IV: livro de cada mês na etiqueta */
+.etiqueta .et-p{display:block}
+.livro-mes{display:flex;align-items:center;gap:14px;margin:14px 0;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--papel) 22%,transparent);border-bottom:1px solid color-mix(in srgb,var(--papel) 22%,transparent)}
+.mini-capa{flex:none;position:relative;width:46px;height:66px;border-radius:2px 4px 4px 2px;background:var(--tinta);box-shadow:inset 3px 0 0 rgba(0,0,0,.3),0 8px 16px -6px rgba(0,0,0,.6)}
+.mini-capa::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--metal) 70%,transparent)}
+.mini-capa i{position:absolute;left:50%;top:24%;width:32%;aspect-ratio:1/1.3;transform:translateX(-50%);border:1px solid var(--metal);border-radius:999px 999px 0 0}
+.mini-capa.velada{background:#8c8c88 url("imagens/08_detalhes_renascentistas/leonardo-estudo-de-drapeado.jpg") 40% 30%/220% auto}
+.mini-capa.velada::before{border-color:rgba(255,255,255,.35)}
+.lm-tit{display:block;font-family:var(--serif);font-size:19px;line-height:1.15;color:var(--papel)}
+.lm-aut{display:block;font-size:12.5px;margin-top:3px}
+.quadro.velado .lm-tit{font-style:italic;color:color-mix(in srgb,var(--papel) 80%,transparent)}
+/* kit: título longo na capa */
+.capa .c-titulo.c-longo{font-size:1.32em;line-height:1.05}
+.sala-cab-curta{grid-template-columns:1fr}
+/* Sala V: o caminho em quatro passos */
+.passos-wrap{position:relative;margin:clamp(8px,2vw,24px) 0 clamp(40px,5vw,64px)}
+.passos-wrap::before,.passos-fill{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--linha)}
+.passos-fill{display:block;background:var(--destaque);transform-origin:left;transform:scaleX(0);z-index:1}
+.passos{list-style:none;padding:34px 0 0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,40px)}
+.passo{position:relative}
+.passo::before{content:"";position:absolute;top:-34px;left:0;width:13px;height:13px;border-radius:50%;background:var(--papel);border:1px solid var(--tinta);z-index:2;transition:background .5s,border-color .5s}
+.passo.on::before{background:var(--destaque);border-color:var(--destaque)}
+.p-rot{display:block;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--destaque);margin-bottom:10px}
+.passo h3{font-size:clamp(24px,2vw,30px);line-height:1.12;margin-bottom:12px}
+.passo p{font-size:17.5px;line-height:1.55;color:var(--suave);margin:0}
+.sala-anexo{padding-top:clamp(120px,10vw,150px)}
+/* Sala VI: ritual com a copy acima do contador */
+.ritual-cab{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end;padding:clamp(96px,13vw,180px) var(--margem) clamp(16px,3vw,40px)}
+.ritual-txt .lead{margin:0 0 1em}
+.ritual-pin{position:relative}
+/* Sala VII: formatos */
+.form-cab{max-width:980px;margin-bottom:clamp(40px,5vw,72px)}
+.form-cab .lead{margin-top:22px;margin-bottom:0}
+.formatos-grade{align-items:start}
+.vitrine{position:sticky;top:110px}
+.planos{display:grid}
+.plano{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .83s var(--curva-sel),visibility .83s}
+.plano.ativo{opacity:1;visibility:visible}
+.plano-nome{font-size:clamp(40px,4vw,64px);line-height:1;font-style:italic;margin-bottom:14px}
+.plano-tese{font-size:clamp(22px,1.8vw,26px);font-weight:600;line-height:1.25;margin-bottom:6px}
+.plano-texto{font-size:19px;color:var(--suave);max-width:26em}
+.plano .recebe{margin:18px 0 24px}
+.plano .recebe li{display:block;padding:11px 0 11px 22px;position:relative}
+.plano .recebe li::before{content:"";position:absolute;left:2px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--metal-escuro);transform:translateY(-50%)}
+.preco{font-weight:600;font-size:19px;margin:0 0 22px}
+.preco .valor{font-weight:400;font-size:clamp(36px,3.2vw,50px);letter-spacing:-.01em;margin-right:.2em}
+.resultado h3{font-size:24px}
+/* vitrine: digital */
+.cena-digital .p-tela{left:10%;top:10%;width:36%}
+.tela-ebook{aspect-ratio:1/1.42;border-radius:18px;background:#1c1c1a;padding:7% 7% 12%;box-shadow:0 30px 50px -22px rgba(0,0,0,.6),inset 0 0 0 2px #333;transform:rotate(-3deg);container-type:inline-size}
+.capa-e{position:relative;height:100%;border-radius:3px;background:var(--tinta);color:var(--metal);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:16% 9% 12%;font-family:var(--serif)}
+.capa-e::before{content:"";position:absolute;inset:6%;border:1px solid color-mix(in srgb,var(--metal) 70%,transparent)}
+.capa-e .ca{font-family:var(--sans);font-size:5.4cqw;letter-spacing:.1em}
+.capa-e .arco{width:30%;aspect-ratio:1/1.3;border:1px solid currentColor;border-radius:999px 999px 0 0;opacity:.85}
+.capa-e .ct2{font-style:italic;font-size:11cqw;line-height:1.05}
+.cena-digital .p-c1{left:52%;top:12%;width:38%}
+.cena-digital .p-c2{left:55%;top:40%;width:36%}
+.cena-digital .p-c3{left:14%;top:72%;width:48%}
+.mini-lacre{display:block;width:34px;height:34px;margin-top:6px}
+.mini-lacre .sinete{width:100%;height:100%}
+.mini-enc{display:flex;gap:6px;margin-top:8px}
+.mini-enc i{width:26px;height:26px;border-radius:50%;background:var(--papel-2);border:1px solid var(--linha)}
+.mini-enc i:first-child{background:var(--tinta)}
+/* vitrine: físico */
+.cena-fisico .p-box{left:7%;top:10%;width:32%}
+.box-temp{position:relative;aspect-ratio:1/1.25;border-radius:4px;background:color-mix(in srgb,var(--tinta) 85%,#000);box-shadow:0 30px 50px -24px rgba(0,0,0,.6);display:flex;gap:5%;padding:22% 9% 8%;container-type:inline-size;transform:rotate(-2deg)}
+.box-temp::before{content:"";position:absolute;inset:0;border-radius:4px;background:url("imagens/09_texturas/couro-marrom.jpg") center/cover;mix-blend-mode:soft-light;opacity:.6}
+.box-rot{position:absolute;left:0;right:0;top:7%;text-align:center;font-family:var(--serif);font-style:italic;font-size:9cqw;color:var(--metal)}
+.lombada{position:relative;flex:1;border-radius:2px;background:var(--tinta);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--metal) 60%,transparent);display:flex;align-items:center;justify-content:center}
+.lombada span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--sans);font-size:7cqw;letter-spacing:.12em;color:var(--metal)}
+.lombada.velada{background:#8c8c88 url("imagens/08_detalhes_renascentistas/leonardo-estudo-de-drapeado.jpg") center/300% auto}
+.cena-fisico .p-livro{left:27%;top:30%;width:25%}
+.cena-fisico .p-carta{left:56%;top:12%;width:36%}
+.cena-fisico .p-diario{left:62%;top:49%;width:25%}
+.cena-fisico .p-marc{left:53.5%;top:56%;width:7%}
+.diario{position:relative;aspect-ratio:1/1.35;border-radius:3px 9px 9px 3px;background:#6e3f27 url("imagens/09_texturas/couro-marrom.jpg") center/cover;box-shadow:0 24px 36px -18px rgba(0,0,0,.6),inset 4px 0 0 rgba(0,0,0,.25);transform:rotate(6deg);container-type:inline-size}
+.diario::before{content:"";position:absolute;top:0;bottom:0;right:15%;width:5%;background:color-mix(in srgb,var(--tinta) 75%,#000)}
+.diario span{position:absolute;left:12%;right:28%;top:12%;font-family:var(--serif);font-style:italic;font-size:12cqw;line-height:1.1;color:var(--metal)}
+/* fechamento no rodapé */
+.rod-titulo{font-size:clamp(42px,5.4vw,92px);line-height:1;letter-spacing:-.025em;font-style:normal;margin-bottom:26px;max-width:15em;font-weight:400}
+.rod-texto{font-size:clamp(19px,1.5vw,23px);line-height:1.55;color:color-mix(in srgb,var(--papel) 78%,transparent);max-width:34em;margin-bottom:30px}
+.assinatura{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--metal);margin:44px 0 30px}
+.rod-marca small{font-family:var(--sans);font-size:13px;opacity:.7;margin-left:6px}
+
+/* ============ Movimento reduzido: tudo legível sem prender ============ */
+html.reduzido .ab-dica i{animation:none}
+html.reduzido .gal-trilho{overflow-x:auto;scroll-snap-type:x mandatory;width:auto;padding-bottom:20px}
+html.reduzido .gal-trilho>*{scroll-snap-align:center}
+html.reduzido .gal-pin{height:auto;padding:120px 0 140px}
+html.reduzido .moldura .apagado{opacity:0}
+html.reduzido .enc-linhas p{opacity:1!important}
+html.reduzido .enc-veu{opacity:.85}
+html.reduzido .halo{opacity:.6}
+
+/* ============ Celular ============ */
+@media (max-width:760px){
+  body{font-size:18px}
+  .topo{padding:12px 16px}
+  .sala-atual{display:none}
+  .marca-nome{font-size:17px;max-width:46vw}
+  .mono{width:32px;height:32px;font-size:17px}
+  .btn-topo{padding:9px 14px;font-size:13px}
+  .capitulos{left:10px;right:10px;bottom:12px;padding:5px}
+  .cap-trilho{flex:1}
+  .cap-trilho a{flex:1;text-align:center;padding:11px 4px;font-size:13px}
+  .cap-cta{display:none}
+  .ajustar-btn{left:auto;right:12px;bottom:auto;top:66px;font-size:11.5px;padding:7px 11px}
+  .painel{left:12px;right:12px;bottom:auto;top:104px;width:auto}
+  .ab-grade{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:22px;padding:88px 20px 26px}
+  .kicker{margin-bottom:14px;font-size:13px}
+  .ab-titulo{font-size:clamp(42px,12.4vw,60px);margin-bottom:16px}
+  .ab-apoio{font-size:17px;margin-bottom:18px}
+  .ab-acoes .btn{padding:13px 18px;font-size:14px}
+  .ab-arco{width:58vw;height:100%;max-height:34svh;align-self:stretch;justify-self:center}
+  .ab-legenda{display:none}
+  .planta{grid-template-columns:1fr 1fr;width:100%}
+  .planta li{padding:14px 12px 16px}
+  .planta li:nth-child(3){border-left:0}
+  .planta li:nth-child(n+3){border-top:1px solid var(--linha)}
+  .planta li b{font-size:22px}
+  .planta-tit{font-size:40px}
+  .ab-dica{display:none}
+  .sala{padding:96px 20px}
+  .sala-cab,.obra-grade,.kit,.carta-sala,.jornada-cab,.jornada,.ritual-grade,.enc-detalhe,.formatos-grade,.faq-grade{grid-template-columns:1fr}
+  .sala-cab{gap:20px}
+  .titulo{font-size:clamp(36px,10.5vw,50px)}
+  .ficha div{grid-template-columns:1fr;gap:2px}
+  .obra-quadro{max-width:320px;margin:0 auto}
+  .gal-intro h2{font-size:38px}
+  .moldura{height:52svh;padding:9px}
+  .quadro{flex-direction:column;align-items:flex-start;gap:16px}
+  .etiqueta{width:min(300px,78vw)}
+  .etiqueta strong{font-size:23px}
+  .gal-trilho{gap:56px}
+  .gal-rodape{bottom:84px;left:20px;right:20px}
+  .pilulas{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none;margin:0 -20px;padding-left:20px;padding-right:20px}
+  .pilula{flex:none;padding:10px 16px 10px 10px;font-size:14px}
+  .kit{gap:14px}
+  .kit-controles{display:contents}
+  .pilulas{order:1}
+  .palco{order:2;height:440px;border-radius:22px}
+  .legenda-kit{order:3}
+  .legenda-kit{min-height:0;padding:20px}
+  .legenda-kit h3{font-size:26px}
+  .carta-cena{height:640px}
+  .env{width:88vw}
+  .pergunta{font-size:21px}
+  .cf-sup,.cf-inf{padding:6% 7%}
+  .jornada-foto{aspect-ratio:16/11}
+  .calendario{gap:4px}
+  .dia{min-height:54px;padding:6px 6px;border-radius:9px}
+  .dia .n{font-size:17px}
+  .dia .pp{display:none}
+  .dia .marca-dia{top:6px;right:6px;width:6px;height:6px}
+  .dia.voce::after,.dia.grupo::before{font-size:8.5px;right:4px}
+  .dia.grupo::before{top:5px}
+  .dia.voce::after{bottom:4px}
+  .dia.encontro .pp,.dia.vespera .pp{display:block}
+  .dia-painel{position:relative;top:0;min-height:0;padding:22px}
+  .dia-painel h3{font-size:26px}
+  .ritual-pin{padding:96px 20px 110px}
+  .contador{font-size:clamp(96px,30vw,140px)}
+  .estado-pag{font-size:20px}
+  .regua-trilho{height:60px;gap:6px}
+  .r-final{min-width:26px}
+  .tres{grid-template-columns:1fr;gap:10px}
+  .tres li{font-size:16.5px}
+  .enc-linhas .fr{font-size:28px}
+  .enc-etq{left:20px;right:20px;bottom:84px;text-align:left;max-width:none}
+  .retrato{max-width:230px;margin:0 auto}
+  .enc-detalhe{padding:90px 20px}
+  .vitrine{aspect-ratio:1/1.05}
+  .cartao{font-size:12.5px;padding:10px 12px;border-radius:10px}
+  .cartao .ct{font-size:10px}
+  .cena-digital .p-c1 i{font-size:13px}
+  .mini-sem b{height:16px;font-size:8px}
+  .seletor{gap:24px}
+  .f-nome{font-size:48px}
+  .f-frase{font-size:18px}
+  .recebe li{font-size:16.5px}
+  .faq-r p{padding-right:0}
+  .rod-dentro{padding:120px 20px 110px}
+  .cap-trilho a{font-size:12px;padding:11px 2px}
+  .extra-tag.canto{left:20px;right:auto;top:70px}
+  .ab-grade{gap:14px;padding:80px 20px 22px}
+  .ab-titulo{font-size:clamp(32px,9.2vw,40px);margin-bottom:12px}
+  .ab-apoio{font-size:16px;line-height:1.45;margin-bottom:14px}
+  .ab-numeros{margin-top:16px}
+  .ab-numeros li{font-size:11.5px;padding:10px 8px 0 0}
+  .ab-numeros li+li{padding-left:8px}
+  .ab-numeros b{font-size:28px;margin-bottom:4px}
+  .ab-arco{max-height:none;min-height:120px}
+  .planta{grid-template-columns:1fr}
+  .planta li,.planta li:nth-child(3){border-left:0;border-top:1px solid var(--linha);padding:12px 4px}
+  .planta li:first-child{border-top:0}
+  .juntos-grade,.pilares,.ritual-cab{grid-template-columns:1fr}
+  .juntos-grade{gap:40px}
+  .pilar .nicho{aspect-ratio:5/4;margin-bottom:18px}
+  .pilares{gap:44px}
+  .titulo-m{font-size:clamp(34px,9.6vw,46px)}
+  .passos-wrap::before,.passos-fill{display:none}
+  .passos{grid-template-columns:1fr;padding-top:0;gap:0}
+  .passo{border-top:1px solid var(--linha);padding:18px 0 20px}
+  .passo::before{display:none}
+  .ritual-cab{padding:96px 20px 8px;gap:18px}
+  .vitrine{position:relative;top:0}
+  .formatos-grade{gap:28px}
+  .rod-titulo{font-size:clamp(36px,10vw,48px)}
+  .assinatura{margin:34px 0 24px}
+}
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#entrada" aria-label="Voltar à entrada">
+    <span class="mono" data-mono aria-hidden="true">C</span>
+    <span class="marca-txt"><span class="marca-nome" data-nome>Clube do Livro</span><span class="marca-sub">por Nikolas Ferreira</span></span>
+  </a>
+  <p class="sala-atual" aria-live="polite"><span id="salaAtual">Entrada</span></p>
+  <a class="btn-topo" href="#formatos">Participar</a>
+</header>
+
+<main id="conteudo">
+
+  <!-- ENTRADA -->
+  <section class="abertura" id="entrada" data-sala="Entrada">
+    <div class="ab-janela" id="abJanela" aria-hidden="true">
+      <img src="imagens/04_biblioteca/salao-de-biblioteca-janelas-em-arco.jpg" alt="" fetchpriority="high" width="2400" height="1600">
+      <div class="ab-luz"></div>
+    </div>
+    <div class="ab-grade">
+      <div class="ab-texto" id="abTexto">
+        <p class="kicker"><span class="mono" data-mono aria-hidden="true">C</span><span><span data-nome>Clube do Livro</span> por Nikolas Ferreira</span></p>
+        <h1 class="ab-titulo"><span class="l"><span>O Brasil em que queremos viver </span></span><span class="l"><span><em>depende de quem vamos nos tornar.</em></span></span></h1>
+        <p class="ab-apoio">Uma jornada de formação intelectual e humana ao lado de Nikolas Ferreira. Três livros, três meses e pessoas que decidiram crescer juntas.</p>
+        <div class="ab-acoes"><a class="btn" href="#formatos">Quero fazer parte do movimento</a></div>
+        <ul class="ab-numeros">
+          <li><b>90</b> dias de leitura em conjunto</li>
+          <li><b>3</b> livros selecionados pelo Nikolas</li>
+          <li><b>3</b> encontros ao vivo com Nikolas</li>
+        </ul>
+      </div>
+      <div class="ab-arco" id="abArco" aria-hidden="true"></div>
+    </div>
+    <div class="ab-planta" id="abPlanta" aria-hidden="true">
+      <span class="extra-tag">Extra · fora da copy</span>
+      <p class="placa">Planta do clube</p>
+      <ol class="planta">
+        <li>Proposta</li>
+        <li>Temporada</li>
+        <li>Jornada</li>
+        <li>Ritual</li>
+        <li>Formatos</li>
+      </ol>
+    </div>
+    <p class="ab-dica" aria-hidden="true"><i></i></p>
+    <p class="ab-legenda">Salão de biblioteca. Foto: Douglas Schneiders, Unsplash.</p>
+  </section>
+
+  <!-- SALA I: DENTRO DAS NOSSAS CASAS -->
+  <section class="sala" id="sala-1" data-capitulo="proposta" data-sala="Sala I · Nossas casas">
+    <div class="obra-grade">
+      <figure class="obra-quadro" style="margin:0">
+        <div class="janela" id="obraJanela"><img src="imagens/01_abertura/marmore-mae-e-filho-fundo-preto.jpg" alt="Escultura de mármore de uma mãe abraçando o filho, sobre fundo preto" loading="lazy" width="2400" height="1600" style="object-position:58% 50%"></div>
+        <figcaption class="etq">Escultura de mãe com criança. Foto: Nick van den Berg, Unsplash.</figcaption>
+      </figure>
+      <div>
+        <p class="placa">Sala I</p>
+        <h2 class="titulo titulo-m titulo-foco"><span class="l">O futuro do Brasil também se constrói </span><span class="l"><em>dentro das nossas casas.</em></span></h2>
+        <div class="texto-sala">
+          <p>Na forma como educamos nossos filhos, como honramos nossos compromissos, como trabalhamos e como tratamos as pessoas à nossa volta.</p>
+          <p>Mas para sermos melhores pais, melhores profissionais, melhores amigos e melhores cidadãos, precisamos primeiro aprender a nos tornar pessoas melhores.</p>
+          <p>Em uma época em que tanta gente vive dispersa, queremos reunir quem tem a mesma vontade de aprender, amadurecer e viver de acordo com seus princípios.</p>
+          <p class="fecho"><strong>E vamos começar por algo simples: ler juntos.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALA II: LIVROS QUE FORMAM -->
+  <section class="sala" id="sala-2" data-capitulo="proposta" data-sala="Sala II · Livros que formam">
+    <div class="sala-cab">
+      <div>
+        <p class="placa">Sala II</p>
+        <h2 class="titulo titulo-m titulo-foco"><span class="l">Livros que formam </span><span class="l"><em>quem somos.</em></span></h2>
+      </div>
+      <p class="lead">Não se trata de colecionar livros ou acumular conhecimento. Trata-se de aprender coisas que transformem a maneira como pensamos e vivemos.</p>
+    </div>
+    <div class="pilares">
+      <article class="pilar">
+        <div class="nicho"><img src="imagens/01_abertura/estatua-luz-de-janela.jpg" alt="Imagem sacra de mármore iluminada por feixes de luz de janela" loading="lazy" width="2400" height="1600" style="object-position:57% 50%"></div>
+        <h3>Uma fé mais profunda.</h3>
+        <p>Conhecer a Deus, compreender os fundamentos da nossa identidade e levar nossos princípios para as decisões de todos os dias.</p>
+      </article>
+      <article class="pilar">
+        <div class="nicho"><img src="imagens/02_obra_do_mes/antonello-estudio-sao-jeronimo.jpg" alt="Estúdio de leitura dentro de um arco de pedra, com estantes, livros e janelas, de Antonello da Messina" loading="lazy" width="1577" height="2000" style="object-position:50% 45%"></div>
+        <h3>Uma mente mais preparada.</h3>
+        <p>Desenvolver repertório, aprender a pensar com clareza e redescobrir o conhecimento que atravessou gerações.</p>
+      </article>
+      <article class="pilar">
+        <div class="nicho"><img src="imagens/01_abertura/busto-perfil-fundo-preto.jpg" alt="Busto clássico de mármore em perfil sobre fundo preto" loading="lazy" width="2400" height="1404" style="object-position:97% 50%"></div>
+        <h3>Um caráter mais sólido.</h3>
+        <p>Reconhecer nossas limitações, cultivar virtudes e transformar aquilo que lemos em atitudes dentro e fora de casa.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="corredor" aria-hidden="true"></div>
+
+  <!-- SALA III: LER JUNTOS -->
+  <section class="sala escura" id="sala-3" data-capitulo="proposta" data-sala="Sala III · Ler juntos" data-tema="escuro">
+    <div class="juntos-grade">
+      <figure class="retrato">
+        <div class="oval"><div><span>Retrato do anfitrião, a definir</span></div></div>
+      </figure>
+      <div class="juntos-texto">
+        <p class="placa">Sala III</p>
+        <h2 class="titulo titulo-m titulo-foco"><span class="l">Vamos ler e nos </span><span class="l"><em>desenvolver juntos.</em></span></h2>
+        <p class="lead">O Clube nasce de uma convicção: o conhecimento que realmente importa é aquele que muda nossa forma de viver. E não precisamos fazer esse caminho sozinhos.</p>
+        <p class="lead">Em cada temporada, Nikolas selecionará obras conectadas por um propósito. Durante o mês, todos seguirão a mesma leitura. Ao final, ele conduzirá o encontro para aprofundar as ideias e refletir sobre como levá-las para a vida.</p>
+        <p class="assina">Curadoria e encontros com Nikolas Ferreira.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALA IV: PRIMEIRA TEMPORADA (galeria presa) -->
+  <section class="galeria" id="temporada" data-capitulo="temporada" data-sala="Sala IV · Primeira temporada" data-tema="escuro">
+    <div class="gal-pin">
+      <div class="gal-trilho" id="galTrilho">
+        <div class="gal-intro">
+          <p class="placa">Primeira temporada</p>
+          <h2 class="titulo-foco">Identidade e virtudes.</h2>
+          <p>Três leituras que propõem um caminho: conhecer a Deus, conhecer a si mesmo e amadurecer no caráter.</p>
+        </div>
+        <figure class="quadro" data-quadro>
+          <div class="moldura"><div class="tela"><img src="imagens/08_detalhes_renascentistas/mantegna-oculo-ceu-afresco.jpg" alt="Óculo pintado no teto, aberto para o céu, de Andrea Mantegna" loading="lazy" width="1305" height="1434"><span class="apagado"></span></div></div>
+          <figcaption class="etiqueta">
+            <span class="et-n">Primeiro mês</span>
+            <strong>Conhecer a Deus.</strong>
+            <span class="livro-mes"><span class="mini-capa" aria-hidden="true"><i></i></span><span class="lm-txt"><span class="lm-tit">O Conhecimento do Santo</span> <span class="lm-aut">A. W. Tozer.</span></span></span>
+            <span class="et-p">Um convite a compreender Seus atributos e a aprofundar a consciência de quem somos diante dEle.</span>
+            <hr><small>Andrea Mantegna, Óculo da Câmara dos Esposos, 1465-74. Foto: Sailko, CC BY 3.0.</small>
+          </figcaption>
+        </figure>
+        <figure class="quadro velado" data-quadro>
+          <div class="moldura"><div class="tela"><img src="imagens/01_abertura/canova-vestal-busto-velado.jpg" alt="Busto feminino de mármore coberto por um véu, de Antonio Canova" loading="lazy" width="1200" height="1832"><span class="apagado"></span></div></div>
+          <figcaption class="etiqueta">
+            <span class="et-n">Segundo mês</span>
+            <strong>Conhecer a si mesmo.</strong>
+            <span class="livro-mes"><span class="mini-capa velada" aria-hidden="true"></span><span class="lm-txt"><span class="lm-tit">Livro a revelar</span></span></span>
+            <span class="et-p">Olhar para nossos hábitos, nossas motivações e aquilo que precisamos reconhecer e desenvolver em nós.</span>
+            <hr><small>Antonio Canova, A Vestal, c. 1819-23. The Met, domínio público.</small>
+          </figcaption>
+        </figure>
+        <figure class="quadro velado" data-quadro>
+          <div class="moldura"><div class="tela"><img src="imagens/08_detalhes_renascentistas/leonardo-estudo-de-drapeado.jpg" alt="Estudo de tecido drapeado, de Leonardo da Vinci" loading="lazy" width="2082" height="2400"><span class="apagado"></span></div></div>
+          <figcaption class="etiqueta">
+            <span class="et-n">Terceiro mês</span>
+            <strong>Desenvolver o caráter.</strong>
+            <span class="livro-mes"><span class="mini-capa velada" aria-hidden="true"></span><span class="lm-txt"><span class="lm-tit">Livro a revelar</span></span></span>
+            <span class="et-p">Cultivar virtudes e aprender a aplicar princípios cristãos nas pequenas e grandes responsabilidades da vida.</span>
+            <hr><small>Leonardo da Vinci, Estudo de drapeado, c. 1475-80. Foto: Sailko, CC BY 3.0.</small>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="gal-rodape" aria-hidden="true"><span>Role para percorrer</span><span class="gal-barra"><i id="galBarra"></i></span><span id="galCont">1 de 3</span></div>
+    </div>
+  </section>
+
+  <div class="corredor volta" aria-hidden="true"></div>
+
+  <!-- ANEXO: O KIT (extra) -->
+  <section class="sala" id="kit" data-capitulo="temporada" data-sala="Anexo · O kit">
+    <span class="extra-tag canto">Extra · fora da copy</span>
+    <div class="sala-cab sala-cab-curta">
+      <div>
+        <p class="placa">Anexo</p>
+        <h2 class="titulo titulo-m titulo-foco"><span class="l">Explore o kit.</span></h2>
+      </div>
+    </div>
+    <div class="kit">
+      <div class="kit-controles">
+        <div class="pilulas" role="group" aria-label="Objeto em foco">
+          <button class="pilula" data-alvo="livro" aria-pressed="true"><span class="mais" aria-hidden="true">+</span>Livro</button>
+          <button class="pilula" data-alvo="carta" aria-pressed="false"><span class="mais" aria-hidden="true">+</span>Carta</button>
+          <button class="pilula" data-alvo="marcador" aria-pressed="false"><span class="mais" aria-hidden="true">+</span>Marcador</button>
+          <button class="pilula" data-alvo="moeda" aria-pressed="false"><span class="mais" aria-hidden="true">+</span>Moeda</button>
+        </div>
+        <div class="legenda-kit" id="legendaKit" aria-live="polite">
+          <h3 id="lkTitulo">O livro</h3>
+          <p id="lkTexto"></p>
+          <div class="acoes" id="lkAcoes"></div>
+          <p class="credito" id="lkCredito"></p>
+        </div>
+      </div>
+      <div class="palco" id="palco" data-foco="livro">
+        <div class="kit-obj" data-obj="livro" role="button" tabindex="-1" aria-label="Livro">
+          <div class="obj-in">
+            <div class="livro" id="livroKit">
+              <div class="rot">
+                <div class="miolo"><div class="pagina" id="pagDir"></div></div>
+                <div class="folha" id="folhaVira" style="visibility:hidden">
+                  <div class="face frente"><div class="pagina" id="viraFrente"></div></div>
+                  <div class="face verso"><div class="pagina" id="viraVerso"></div></div>
+                </div>
+                <div class="folha capa">
+                  <div class="face frente"><div class="quadro-capa"><span class="c-autor">A. W. TOZER</span><span class="c-arco"></span><span class="c-titulo c-longo">O Conhecimento do Santo</span><span class="c-ed" data-nome>Clube do Livro</span></div></div>
+                  <div class="face verso"><div class="pagina" id="pagEsq"></div></div>
+                </div>
+                <span class="fita" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="kit-obj" data-obj="carta" role="button" tabindex="-1" aria-label="Carta">
+          <div class="obj-in"><div class="env-mini"><span class="sinete"><span data-mono>C</span></span></div></div>
+        </div>
+        <div class="kit-obj" data-obj="marcador" role="button" tabindex="-1" aria-label="Marcador">
+          <div class="obj-in"><div class="marcador"><span class="mono" data-mono>C</span><span class="vert" data-nome>Clube do Livro</span><span class="pare">PARE<br>NA 230</span></div></div>
+        </div>
+        <div class="kit-obj" data-obj="moeda" role="button" tabindex="-1" aria-label="Moeda">
+          <div class="obj-in">
+            <div class="moeda" id="moedaKit">
+              <div class="sombra"></div>
+              <div class="moeda-corpo" id="moedaCorpo">
+                <div class="face frente"><img src="imagens/05_moeda_medalha/pisanello-medalha-davalos-frente.jpg" alt="" loading="lazy" draggable="false"></div>
+                <div class="face verso"><img src="imagens/05_moeda_medalha/pisanello-medalha-davalos-verso.jpg" alt="" loading="lazy" draggable="false"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="palco-dica" id="palcoDica">Toque num objeto ou use os botões</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALA V: O CAMINHO -->
+  <section class="sala" id="caminho" data-capitulo="jornada" data-sala="Sala V · O caminho">
+    <div class="jornada-cab">
+      <div>
+        <p class="placa">Sala V</p>
+        <h2 class="titulo titulo-m titulo-foco"><span class="l">Você não precisa descobrir </span><span class="l"><em>o caminho sozinho.</em></span></h2>
+        <p class="lead" style="margin-top:24px">Sem uma lista infinita de obras. Sem uma plataforma complicada. Uma leitura por vez, um plano claro e pessoas fazendo o mesmo caminho que você.</p>
+      </div>
+      <div class="jornada-foto" id="jornadaFoto"><img src="imagens/03_leitura_ambiente/cafe-caderno-couro-luz-de-persiana.jpg" alt="Mesa de madeira vista de cima com caderno, caneta e café sob luz de persiana" loading="lazy" width="1600" height="2400"></div>
+    </div>
+    <div class="passos-wrap">
+      <span class="passos-fill" id="passosFill" aria-hidden="true"></span>
+      <ol class="passos">
+        <li class="passo"><span class="p-rot">No início</span><h3>Receba seus livros.</h3><p>Tenha acesso às obras selecionadas e ao cronograma completo da temporada, em formato digital ou físico.</p></li>
+        <li class="passo"><span class="p-rot">Todos os dias</span><h3>Leia junto com a gente.</h3><p>Receba pelo WhatsApp a leitura do dia. Na área de membros, acompanhe seu progresso e organize seus aprendizados.</p></li>
+        <li class="passo"><span class="p-rot">Toda semana</span><h3>Pare e reflita.</h3><p>Volte às ideias mais importantes da leitura com perguntas e reflexões que conectam o livro às situações reais da sua vida.</p></li>
+        <li class="passo"><span class="p-rot">Todo mês</span><h3>Encontre-se com Nikolas.</h3><p>Participe do encontro ao vivo para terminar a obra, discutir seus ensinamentos e preparar a próxima leitura.</p></li>
+      </ol>
+    </div>
+    <a class="btn" href="#formatos">Conhecer as experiências</a>
+  </section>
+
+  <!-- ANEXO: UM MÊS DE LEITURA (extra) -->
+  <section class="sala sala-anexo" id="mes" data-capitulo="jornada" data-sala="Anexo · Um mês de leitura">
+    <span class="extra-tag canto">Extra · fora da copy</span>
+    <div class="jornada">
+      <div>
+        <div class="cal-topo">
+          <h3>Um mês de leitura</h3>
+          <button class="btn-mini" id="btnAtraso" type="button" aria-pressed="false">Simular um atraso</button>
+        </div>
+        <div class="calendario" id="calendario" role="group" aria-label="Dias do mês de leitura"></div>
+        <div class="legenda-cal" aria-hidden="true">
+          <span><i style="background:var(--destaque);border-radius:50%;border:0;width:8px;height:8px"></i>Pare e reflita</span>
+          <span><i style="background:color-mix(in srgb,var(--metal) 40%,var(--papel))"></i>Encontro</span>
+          <span><i style="background:var(--papel-2)"></i>Dias já percorridos</span>
+        </div>
+      </div>
+      <aside class="dia-painel" id="diaPainel" aria-live="polite">
+        <p class="dp-dia" id="dpDia">Dia 1</p>
+        <h3 id="dpTitulo">A carta abre o mês</h3>
+        <dl>
+          <dt>O que se lê</dt><dd id="dpLe">Páginas 1 a 8</dd>
+          <dt>O que acontece</dt><dd id="dpAcontece">Você lê a pergunta da carta antes da primeira página.</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ANEXO: A CARTA DE AMOSTRA (extra) -->
+  <section class="sala" id="carta" data-capitulo="jornada" data-sala="Anexo · Carta de amostra" style="background:var(--papel-2)">
+    <span class="extra-tag canto">Extra · fora da copy</span>
+    <div class="carta-sala">
+      <div class="carta-texto">
+        <p class="placa">Anexo</p>
+        <h2 class="titulo titulo-m titulo-foco"><span class="l">Uma pergunta </span><span class="l"><em>antes da primeira página.</em></span></h2>
+      </div>
+      <div class="carta-cena" id="cartaCena">
+        <div class="halo" id="halo"></div>
+        <div class="env" id="env">
+          <div class="env-fundo"></div>
+          <div class="carta-folha" id="cartaFolha">
+            <div class="cf-sup">
+              <p class="carta-tag"><span>Carta de amostra</span><span data-nome>Clube do Livro</span></p>
+              <p class="pergunta p1">Que escolha da sua vida você entende melhor hoje do que no dia em que a fez?</p>
+            </div>
+            <div class="cf-inf" id="cfInf">
+              <p class="pergunta p2" id="p2">E quanto dela foi sua, e quanto foi feita para corresponder ao que os outros esperavam de você?</p>
+              <div class="carta-rodape">
+                <span id="cartaEstado">Há uma segunda pergunta nesta carta.</span>
+                <button class="btn-mini" id="revelar2" type="button">Revelar a segunda pergunta</button>
+              </div>
+            </div>
+          </div>
+          <div class="env-frente"></div>
+          <div class="env-aba" id="envAba"><div class="a-f"></div><div class="a-v"></div></div>
+          <button class="lacre" id="lacre" type="button" aria-label="Abrir a carta: tocar no lacre"><span class="sinete"><span data-mono>C</span></span></button>
+          <p class="lacre-dica" id="lacreDica">Toque no lacre para abrir</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALA VI: NOSSO RITUAL MENSAL -->
+  <section class="ritual" id="ritual" data-capitulo="ritual" data-sala="Sala VI · Nosso ritual mensal">
+    <div class="ritual-cab">
+      <div>
+        <p class="placa">Nosso ritual mensal</p>
+        <h2 class="titulo titulo-foco"><span class="l">As últimas dez páginas, </span><span class="l"><em>vamos ler juntos.</em></span></h2>
+      </div>
+      <div class="ritual-txt">
+        <p class="lead">Ao longo do mês, vamos avançar na mesma obra. No último encontro, reservaremos as páginas finais para a leitura coletiva com Nikolas, seguida de uma conversa sobre o livro e aquilo que podemos levar dele para nossas vidas.</p>
+        <p class="lead">Um compromisso com a leitura. E com as pessoas que estão fazendo a mesma jornada.</p>
+      </div>
+    </div>
+    <div class="ritual-pin" id="ritualPin">
+      <span class="extra-tag canto">Extra · fora da copy</span>
+      <div class="ritual-grade">
+        <div>
+          <p class="contador-rot">Página atual de um livro de 240</p>
+          <p class="contador" aria-hidden="true"><span id="contNum">1</span><small>de 240</small></p>
+        </div>
+        <p class="estado-pag" id="estadoPag" aria-live="polite">Começo da leitura. Um trecho por dia.</p>
+      </div>
+      <div class="regua" id="regua">
+        <div class="regua-trilho">
+          <div class="r-main" id="rMain"><div class="r-lidas" id="rLidas"></div></div>
+          <div class="r-final" id="rFinal"><span class="r-cad">231 a 240, no encontro</span></div>
+        </div>
+        <button class="marcador-ctl" id="marcadorCtl" type="button" role="slider" aria-label="Marcador de página" aria-valuemin="1" aria-valuemax="240" aria-valuenow="1" aria-valuetext="Página 1"><span class="fita-ctl"></span><span class="pega">⇆</span></button>
+        <div class="regua-escala" aria-hidden="true"><span>1</span><span>Arraste o marcador, ou use as setas do teclado</span><span>240</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANEXO: O ENCONTRO (extra) -->
+  <section class="encontro" id="encontro" data-capitulo="ritual" data-sala="Anexo · O encontro" data-tema="escuro">
+    <div class="enc-pin" id="encPin">
+      <div class="enc-quadro" id="encQuadro"><img src="imagens/07_encontro/caravaggio-ceia-em-emaus.jpg" alt="Ceia em Emaús, de Caravaggio: uma mesa iluminada no escuro" loading="lazy" width="2400" height="1705"><div class="enc-veu" id="encVeu"></div></div>
+      <span class="extra-tag canto">Extra · fora da copy</span>
+      <div class="enc-linhas" id="encLinhas">
+        <p class="placa">Anexo · O encontro</p>
+        <p class="fr">No fim do mês, o encontro.</p>
+        <p class="fr it">As páginas finais, lidas juntas.</p>
+      </div>
+      <p class="enc-etq">Caravaggio, Ceia em Emaús, 1601. National Gallery, Londres. Domínio público.</p>
+    </div>
+  </section>
+
+  <div class="corredor volta" aria-hidden="true"></div>
+
+  <!-- SALA VII: FORMATOS -->
+  <section class="sala" id="formatos" data-capitulo="formatos" data-sala="Sala VII · Formatos">
+    <div class="form-cab">
+      <p class="placa">Faça parte da primeira temporada</p>
+      <h2 class="titulo titulo-m titulo-foco"><span class="l">Escolha como você quer </span><span class="l"><em>viver essa experiência.</em></span></h2>
+      <p class="lead">A mesma curadoria, os mesmos encontros e o mesmo movimento. Em dois formatos, para que mais pessoas possam ler juntas.</p>
+    </div>
+    <div class="formatos-grade">
+      <div class="vitrine" id="vitrine" aria-hidden="true">
+        <span class="extra-tag">Extra · fora da copy</span>
+        <div class="cena cena-digital" data-cena="digital">
+          <div class="peca p-tela"><div class="tela-ebook"><div class="capa-e"><span class="ca">A. W. TOZER</span><span class="arco"></span><span class="ct2">O Conhecimento do Santo</span><span class="ca" data-nome>Clube do Livro</span></div></div></div>
+          <div class="peca p-c1 cartao"><span class="ct">Carta de boas-vindas digital</span><span class="mini-lacre"><span class="sinete"><span data-mono>C</span></span></span></div>
+          <div class="peca p-c2 cartao"><span class="ct">Cronograma diário pelo WhatsApp</span><div class="mini-sem"><b>S</b><b>T</b><b class="h">Q</b><b>Q</b><b>S</b><b>S</b><b>D</b></div></div>
+          <div class="peca p-c3 cartao"><span class="ct">3 encontros online com Nikolas</span><div class="mini-enc"><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="cena cena-fisico ativa" data-cena="fisico">
+          <div class="peca p-box"><div class="box-temp"><span class="box-rot">Primeira temporada</span><span class="lombada"><span>TOZER</span></span><span class="lombada velada"></span><span class="lombada velada"></span></div></div>
+          <div class="peca p-livro"><div class="livro"><div class="rot"><div class="miolo"></div><div class="folha capa"><div class="face frente"><div class="quadro-capa"><span class="c-autor">A. W. TOZER</span><span class="c-arco"></span><span class="c-titulo c-longo">O Conhecimento do Santo</span><span class="c-ed" data-nome>Clube do Livro</span></div></div></div></div></div></div>
+          <div class="peca p-carta"><div class="env-mini"><span class="sinete"><span data-mono>C</span></span></div></div>
+          <div class="peca p-diario"><div class="diario"><span>Diário de leitura</span></div></div>
+          <div class="peca p-marc"><div class="marcador"><span class="mono" data-mono>C</span><span class="vert" data-nome>Clube do Livro</span><span class="pare">PARE<br>NA 230</span></div></div>
+        </div>
+      </div>
+      <div class="selecao">
+        <div class="seletor" id="seletor" role="radiogroup" aria-label="Formato">
+          <span class="sel-ind" id="selInd" aria-hidden="true"></span>
+          <button type="button" role="radio" aria-checked="false" data-formato="digital" tabindex="-1"><span class="amostra amostra-digital"></span>Digital</button>
+          <button type="button" role="radio" aria-checked="true" data-formato="fisico" tabindex="0"><span class="amostra amostra-fisico"></span>Físico</button>
+        </div>
+        <div class="planos">
+          <article class="plano" data-plano="digital">
+            <h3 class="plano-nome">Experiência digital</h3>
+            <p class="plano-tese">Leia de onde estiver.</p>
+            <p class="plano-texto">Tudo o que você precisa para viver a temporada em formato digital.</p>
+            <ul class="recebe">
+              <li>3 livros em formato e-book.</li>
+              <li>3 encontros online com Nikolas.</li>
+              <li>Cronograma diário pelo WhatsApp.</li>
+              <li>Área exclusiva de membros e gravações.</li>
+              <li>Diário de leitura digital.</li>
+              <li>Carta de boas-vindas digital.</li>
+            </ul>
+            <p class="preco"><span class="valor">R$ 97</span> pela temporada de 90 dias.</p>
+            <button class="btn" type="button" data-escolher="digital">Quero a experiência digital</button>
+          </article>
+          <article class="plano ativo" data-plano="fisico">
+            <h3 class="plano-nome">Experiência física</h3>
+            <p class="plano-tese">Construa sua biblioteca.</p>
+            <p class="plano-texto">O ritual de receber as obras em casa, criar sua coleção e guardar os aprendizados.</p>
+            <ul class="recebe">
+              <li>3 livros físicos.</li>
+              <li>Box da temporada.</li>
+              <li>Carta de boas-vindas do Nikolas.</li>
+              <li>Marcador exclusivo e diário de leitura.</li>
+              <li>3 encontros online com Nikolas.</li>
+              <li>Cronograma diário pelo WhatsApp.</li>
+              <li>Área exclusiva de membros e gravações.</li>
+            </ul>
+            <p class="preco"><span class="valor">R$ 197</span> pela temporada de 90 dias.</p>
+            <button class="btn" type="button" data-escolher="fisico">Quero a experiência física</button>
+          </article>
+        </div>
+        <div class="resultado" id="resultado" hidden tabindex="-1">
+          <h3 id="resTitulo">Você escolheu a experiência física.</h3>
+          <p class="nota">Na versão final, este botão leva ao pagamento. Neste protótipo nada é enviado nem guardado.</p>
+          <button class="btn-mini" id="btnTrocar" type="button">Trocar de formato</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALA VIII: PERGUNTAS FREQUENTES -->
+  <section class="sala" id="perguntas" data-capitulo="formatos" data-sala="Sala VIII · Perguntas frequentes" style="padding-bottom:clamp(120px,14vw,200px)">
+    <div class="faq-grade">
+      <div>
+        <p class="placa">Sala VIII</p>
+        <h2 class="titulo titulo-m titulo-foco"><span class="l">Perguntas frequentes</span></h2>
+      </div>
+      <div class="faq-lista" id="faq"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="fim">
+  <div class="rod-dentro" id="rodDentro">
+    <h2 class="rod-titulo">O que começamos em um livro pode transformar o que fazemos fora dele.</h2>
+    <p class="rod-texto">Vamos ler, aprender e crescer juntos. E começar a construir o Brasil em que queremos viver, dentro das nossas próprias vidas.</p>
+    <a class="btn" href="#formatos"><span>Quero fazer parte do <span data-nome>Clube do Livro</span></span></a>
+    <p class="assinatura"><span>A esperança somos nós.</span> <span>O futuro é nosso.</span></p>
+    <div class="rod-linha">
+      <div>
+        <p class="rod-marca"><span class="mono" data-mono>C</span><span><span data-nome>Clube do Livro</span> <small>por Nikolas Ferreira</small></span></p>
+        <p class="nota" style="color:color-mix(in srgb,var(--papel) 60%,transparent);margin:0">Protótipo de estudo, versão C.</p>
+      </div>
+    </div>
+    <details class="creditos">
+      <summary>Créditos das imagens provisórias</summary>
+      <p>Banco provisório para protótipo; trocar por fotos próprias ou licenciadas antes de publicar. Salão de biblioteca: Douglas Schneiders (Unsplash). Escultura de mãe com criança: Nick van den Berg (Unsplash). Estátua com luz de janela: Jaeyoung Geoffrey Kang (Unsplash). Antonello da Messina, São Jerônimo em seu estúdio (domínio público). Busto de mármore em perfil: TheMarketingHustle.com (Unsplash). Andrea Mantegna, Óculo da Câmara dos Esposos: foto Sailko (CC BY 3.0). Antonio Canova, A Vestal (The Met, CC0). Leonardo da Vinci, Estudo de drapeado: foto Sailko (CC BY 3.0). Pisanello, medalha de Don Iñigo d'Avalos (The Met, CC0). Caravaggio, Ceia em Emaús (domínio público). Fotos de ambiente e texturas: Andres Molina, Sixteen Miles Out, Felipe Santana, Kiwihug, Annie Spratt, Kier in Sight Archives (Unsplash).</p>
+    </details>
+  </div>
+</footer>
+
+<nav class="capitulos" id="capitulos" aria-label="Salas do clube">
+  <div class="cap-trilho" id="capTrilho">
+    <span class="cap-ind" id="capInd" aria-hidden="true"></span>
+    <a href="#sala-1" data-cap="proposta">Proposta</a>
+    <a href="#temporada" data-cap="temporada">Temporada</a>
+    <a href="#caminho" data-cap="jornada">Jornada</a>
+    <a href="#ritual" data-cap="ritual">Ritual</a>
+    <a href="#formatos" data-cap="formatos">Formatos</a>
+  </div>
+  <a class="cap-cta" href="#formatos">Conhecer as experiências</a>
+</nav>
+
+<button class="ajustar-btn" id="ajustarBtn" type="button" aria-expanded="false" aria-controls="painel">Ajustar</button>
+<div class="painel" id="painel" role="dialog" aria-label="Painel de ensaio" hidden>
+  <h2>Painel de ensaio</h2>
+  <p class="nota">Troque nome, serifa e cores. Tudo muda na página e pode ser baixado numa cópia.</p>
+  <fieldset>
+    <label class="rot" for="inNome">Nome do clube</label>
+    <input type="text" id="inNome" maxlength="48" autocomplete="off">
+  </fieldset>
+  <fieldset>
+    <legend>Serifa</legend>
+    <div class="opcoes" id="opSerifa">
+      <button type="button" data-serifa="Newsreader" style="font-family:Newsreader">Newsreader</button>
+      <button type="button" data-serifa="EB Garamond" style="font-family:'EB Garamond'">EB Garamond</button>
+      <button type="button" data-serifa="Bodoni Moda" style="font-family:'Bodoni Moda'">Bodoni Moda</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Paleta</legend>
+    <div class="opcoes" id="opPaleta">
+      <button type="button" data-paleta="Bosque">Bosque</button>
+      <button type="button" data-paleta="Vinho">Vinho</button>
+      <button type="button" data-paleta="Oliva">Oliva</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Cores</legend>
+    <div class="cores">
+      <label>Papel<input type="color" data-cor="papel"></label>
+      <label>Tinta<input type="color" data-cor="tinta"></label>
+      <label>Destaque<input type="color" data-cor="destaque"></label>
+      <label>Metal<input type="color" data-cor="metal"></label>
+    </div>
+  </fieldset>
+  <div class="painel-acoes">
+    <button class="btn" type="button" id="btnBaixar" style="padding:12px 18px;font-size:14px">Baixar cópia</button>
+    <button class="btn btn-linha" type="button" id="btnFechar" style="padding:12px 18px;font-size:14px">Fechar</button>
+  </div>
+  <p class="nota" id="baixarMsg" style="margin:12px 0 0"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/*CONFIG-INICIO*/
+const CONFIG = {
+  nome: "Clube do Livro",
+  fontes: { serifa: "Newsreader", semSerifa: "Hanken Grotesk" },
+  paleta: { papel: "#F7F2DE", tinta: "#353820", destaque: "#93431E", metal: "#D9C280" }
+};
+/*CONFIG-FIM*/
+
+// Cópia limpa do documento, antes de qualquer animação mexer no DOM (usada no "Baixar cópia").
+const DOC_ORIGINAL = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+const PALETAS = {
+  Bosque: { papel: "#F6F0DF", tinta: "#18372D", destaque: "#AB482C", metal: "#D6B371" },
+  Vinho:  { papel: "#F5EDDF", tinta: "#421E22", destaque: "#973D2A", metal: "#DBBF89" },
+  Oliva:  { papel: "#F7F2DE", tinta: "#353820", destaque: "#93431E", metal: "#D9C280" }
+};
+
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const REDUZ = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mqMob = matchMedia("(max-width: 760px)");
+if (REDUZ) document.documentElement.classList.add("reduzido");
+
+/* ---------- Configuração aplicada por variáveis CSS ---------- */
+function aplicarConfig() {
+  const r = document.documentElement.style;
+  r.setProperty("--papel", CONFIG.paleta.papel);
+  r.setProperty("--tinta", CONFIG.paleta.tinta);
+  r.setProperty("--destaque", CONFIG.paleta.destaque);
+  r.setProperty("--metal", CONFIG.paleta.metal);
+  r.setProperty("--serif", `"${CONFIG.fontes.serifa}", Georgia, serif`);
+  r.setProperty("--sans", `"${CONFIG.fontes.semSerifa}", system-ui, sans-serif`);
+  const nome = (CONFIG.nome || "").trim() || "Clube do Livro";
+  document.title = `${nome} por Nikolas Ferreira`;
+  $$("[data-nome]").forEach(el => el.textContent = nome);
+  $$("[data-mono]").forEach(el => el.textContent = nome.charAt(0).toUpperCase());
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = CONFIG.paleta.papel;
+}
+aplicarConfig();
+
+gsap.registerPlugin(ScrollTrigger, Flip, Draggable);
+
+/* ---------- Rolagem suavizada (só com movimento completo) ---------- */
+let lenis = null;
+if (!REDUZ && typeof Lenis !== "undefined") {
+  lenis = new Lenis({ lerp: 0.1 });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+function irPara(alvo) {
+  const el = typeof alvo === "string" ? document.querySelector(alvo) : alvo;
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el, { duration: 1.5 });
+  else el.scrollIntoView({ behavior: REDUZ ? "auto" : "smooth" });
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute("href");
+  if (id.length < 2) return;
+  e.preventDefault();
+  irPara(id);
+});
+
+/* ---------- Entrada: título por linhas e travessia do arco ---------- */
+const abertura = $("#entrada"), abJanela = $("#abJanela"), abArco = $("#abArco");
+function clipArco() {
+  const s = abertura.getBoundingClientRect(), r = abArco.getBoundingClientRect();
+  const raio = r.width / 2;
+  return `inset(${(r.top - s.top).toFixed(1)}px ${(s.right - r.right).toFixed(1)}px ${(s.bottom - r.bottom).toFixed(1)}px ${(r.left - s.left).toFixed(1)}px round ${raio.toFixed(1)}px ${raio.toFixed(1)}px 0px 0px)`;
+}
+gsap.set(abJanela, { clipPath: clipArco() });
+
+function entradaInicial() {
+  if (REDUZ) return;
+  const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+  tl.from(".ab-titulo .l > span", { yPercent: 110, duration: 1.3, stagger: 0.12 })
+    .from(".kicker", { autoAlpha: 0, y: 12, duration: 1 }, 0.1)
+    .from(".ab-apoio, .ab-acoes", { autoAlpha: 0, y: 18, filter: "blur(8px)", duration: 1.2, stagger: 0.1 }, 0.35)
+    .from(".ab-numeros li", { autoAlpha: 0, y: 14, duration: 1, stagger: 0.1 }, 0.6)
+    .from(abJanela.querySelector("img"), { scale: 1.35, duration: 2.2, ease: "power3.out" }, 0)
+    .from(abJanela, { autoAlpha: 0, duration: 1.2, ease: "power2.out" }, 0.05)
+    .from(".ab-dica, .ab-legenda", { autoAlpha: 0, duration: 1 }, 0.9);
+}
+
+const mm = gsap.matchMedia();
+
+mm.add({ cheio: "(prefers-reduced-motion: no-preference)", mob: "(max-width: 760px)" }, ctx => {
+  const { cheio, mob } = ctx.conditions;
+  if (!cheio) {
+    const ajusta = () => gsap.set(abJanela, { clipPath: clipArco() });
+    window.addEventListener("resize", ajusta);
+    return () => window.removeEventListener("resize", ajusta);
+  }
+  const img = abJanela.querySelector("img");
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: abertura, start: "top top", end: mob ? "+=130%" : "+=170%", pin: true, scrub: 1, invalidateOnRefresh: true }
+  });
+  tl.fromTo(abJanela, { clipPath: () => clipArco() }, { clipPath: "inset(0px 0px 0px 0px round 0px 0px 0px 0px)", ease: "power2.inOut", duration: 0.5 }, 0)
+    .to("#abTexto", { autoAlpha: 0, y: -60, filter: "blur(6px)", ease: "power1.in", duration: 0.3 }, 0)
+    .to(".ab-dica, .ab-legenda, #abArco", { autoAlpha: 0, duration: 0.15 }, 0)
+    .fromTo(img, { scale: 1.12 }, { scale: 1, ease: "none", duration: 0.5 }, 0)
+    .to(img, { scale: mob ? 2.4 : 2.9, transformOrigin: "50% 36%", ease: "power2.in", duration: 0.5 }, 0.5)
+    .to(".ab-luz", { opacity: 1, ease: "power1.in", duration: 0.2 }, 0.72)
+    .to(img, { autoAlpha: 0, duration: 0.01 }, 0.93)
+    .fromTo("#abPlanta", { autoAlpha: 0, y: 30, filter: "blur(10px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", ease: "power2.out", duration: 0.18 }, 0.84)
+    .to({}, { duration: 0.12 });
+});
+
+/* ---------- Sala I: janela que se abre (M14) ---------- */
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  gsap.fromTo("#obraJanela", { clipPath: "inset(18% 22% 0% 22% round 999px 999px 6px 6px)" },
+    { clipPath: "inset(0% 0% 0% 0% round 999px 999px 6px 6px)", ease: "none",
+      scrollTrigger: { trigger: "#obraJanela", start: "top 90%", end: "top 30%", scrub: 1 } });
+  gsap.fromTo("#obraJanela img", { scale: 1.3 }, { scale: 1, ease: "none",
+      scrollTrigger: { trigger: "#obraJanela", start: "top 90%", end: "bottom 30%", scrub: 1 } });
+});
+
+/* ---------- Sala II: pilares em nichos que se abrem ---------- */
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  $$(".pilar").forEach((p, i) => {
+    gsap.fromTo(p.querySelector(".nicho"), { clipPath: "inset(26% 20% 0% 20% round 999px 999px 6px 6px)" },
+      { clipPath: "inset(0% 0% 0% 0% round 999px 999px 6px 6px)", ease: "none",
+        scrollTrigger: { trigger: p, start: `top ${94 - i * 4}%`, end: "top 38%", scrub: 1 } });
+    gsap.fromTo(p.querySelector("img"), { scale: 1.28 }, { scale: 1, ease: "none",
+        scrollTrigger: { trigger: p, start: "top 95%", end: "bottom 30%", scrub: 1 } });
+  });
+});
+
+/* ---------- Galeria presa com rolagem lateral ---------- */
+const trilho = $("#galTrilho");
+const quadros = $$("[data-quadro]");
+// carrega as pinturas um pouco antes da galeria chegar
+ScrollTrigger.create({ trigger: "#temporada", start: "top bottom+=1400", once: true,
+  onEnter: () => $$("#temporada img").forEach(i => i.loading = "eager") });
+
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  const dist = () => Math.max(0, trilho.scrollWidth - window.innerWidth);
+  const mover = gsap.to(trilho, {
+    x: () => -dist(), ease: "none",
+    scrollTrigger: {
+      trigger: "#temporada", start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
+      onUpdate: s => {
+        gsap.set("#galBarra", { scaleX: s.progress });
+        const n = quadros.length;
+        $("#galCont").textContent = `${Math.min(n, 1 + Math.floor(s.progress * (n - 0.001)))} de ${n}`;
+      }
+    }
+  });
+  quadros.forEach(q => {
+    gsap.fromTo(q.querySelector(".apagado"), { opacity: 0.85 }, { opacity: 0, ease: "none",
+      scrollTrigger: { trigger: q, containerAnimation: mover, start: "left 92%", end: "left 40%", scrub: true } });
+    gsap.from(q.querySelector(".etiqueta"), { autoAlpha: 0, y: 30, ease: "none",
+      scrollTrigger: { trigger: q, containerAnimation: mover, start: "left 75%", end: "left 35%", scrub: true } });
+    gsap.fromTo(q.querySelector("img"), { scale: 1.12 }, { scale: 1, ease: "none",
+      scrollTrigger: { trigger: q, containerAnimation: mover, start: "left right", end: "right left", scrub: true } });
+  });
+});
+
+/* ---------- Sala II: Explore o kit (M17, Flip + Draggable) ---------- */
+const palco = $("#palco");
+const OBJS = { livro: $('[data-obj="livro"]'), carta: $('[data-obj="carta"]'), marcador: $('[data-obj="marcador"]'), moeda: $('[data-obj="moeda"]') };
+const ORDEM = ["livro", "carta", "marcador", "moeda"];
+const RAZAO = { livro: 1.45, carta: 0.68, marcador: 3.3, moeda: 1 };
+const POS = {
+  desk: { foco: { livro: { x: 65, y: 47, w: 30 }, carta: { x: 52, y: 47, w: 50 }, marcador: { x: 52, y: 47, w: 11.5 }, moeda: { x: 52, y: 46, w: 38 } },
+          mini: { livro: 10, carta: 16, marcador: 4.2, moeda: 12 }, slots: [{ x: 11, y: 24 }, { x: 11, y: 74 }, { x: 90, y: 74 }] },
+  mob:  { foco: { livro: { x: 68, y: 41, w: 34 }, carta: { x: 50, y: 41, w: 82 }, marcador: { x: 50, y: 40, w: 19 }, moeda: { x: 50, y: 41, w: 64 } },
+          mini: { livro: 13, carta: 22, marcador: 6, moeda: 17 }, slots: [{ x: 18, y: 87 }, { x: 50, y: 87 }, { x: 82, y: 87 }] }
+};
+const LEGENDAS = {
+  livro: { t: "O livro", p: "O Conhecimento do Santo, a obra do primeiro mês. Toque para folhear.", c: "Capa de demonstração." },
+  carta: { t: "A carta", p: "Carta de boas-vindas do Nikolas.", c: "" },
+  marcador: { t: "O marcador", p: "Marcador exclusivo. Marca o ponto de parada, antes das páginas finais.", c: "" },
+  moeda: { t: "A moeda", p: "Ideia em estudo. Não faz parte dos planos desta temporada. Arraste para girar.", c: "Imagem provisória: Pisanello, medalha de Don Iñigo d'Avalos, c. 1449-50. The Met, CC0." }
+};
+let foco = "livro";
+
+function posicionarKit(f, animar) {
+  const W = palco.clientWidth, H = palco.clientHeight;
+  const cfg = mqMob.matches ? POS.mob : POS.desk;
+  const estado = animar ? Flip.getState(".kit-obj", { props: "opacity" }) : null;
+  let s = 0;
+  ORDEM.forEach(k => {
+    const el = OBJS[k];
+    let x, y, w;
+    if (k === f) ({ x, y, w } = cfg.foco[k]);
+    else { const sl = cfg.slots[s++]; x = sl.x; y = sl.y; w = cfg.mini[k]; }
+    const wp = w / 100 * W, hp = wp * RAZAO[k];
+    el.style.width = wp + "px";
+    el.style.height = hp + "px";
+    el.style.left = (x / 100 * W - wp / 2) + "px";
+    el.style.top = (y / 100 * H - hp / 2) + "px";
+    el.style.opacity = k === f ? 1 : 0.62;
+    el.style.zIndex = k === f ? 3 : 1;
+    el.classList.toggle("em-foco", k === f);
+    el.setAttribute("tabindex", k === f ? "-1" : "0");
+  });
+  $("#livroKit").classList.toggle("aberto", f === "livro");
+  if (estado) Flip.from(estado, { duration: REDUZ ? 0.01 : 0.85, ease: "power3.inOut", scale: true, props: "opacity" });
+}
+
+function legendaKit(f) {
+  const L = LEGENDAS[f];
+  $("#lkTitulo").textContent = L.t;
+  $("#lkTexto").textContent = L.p;
+  $("#lkCredito").textContent = L.c;
+  const acoes = $("#lkAcoes");
+  acoes.innerHTML = "";
+  const b = (txt, fn) => { const x = document.createElement("button"); x.type = "button"; x.className = "btn-mini"; x.textContent = txt; x.addEventListener("click", fn); acoes.append(x); return x; };
+  if (f === "livro") { const bf = b(textoFolhear(), () => { folhear(); bf.textContent = textoFolhear(); }); bf.id = "btnFolhear"; }
+  if (f === "carta") b("Abrir a carta de amostra", () => irPara("#carta"));
+  if (f === "marcador") b("Ver o ritual", () => irPara("#ritual"));
+  if (f === "moeda") b("Virar a moeda", () => girarMoeda(180));
+  if (!REDUZ) gsap.fromTo("#legendaKit > *", { autoAlpha: 0, y: 10, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.6, stagger: 0.05, ease: "power2.out" });
+}
+
+function focar(f) {
+  if (f === foco) return;
+  foco = f;
+  palco.dataset.foco = f;
+  $$(".pilula").forEach(p => p.setAttribute("aria-pressed", String(p.dataset.alvo === f)));
+  posicionarKit(f, true);
+  legendaKit(f);
+}
+$$(".pilula").forEach(p => p.addEventListener("click", () => focar(p.dataset.alvo)));
+ORDEM.forEach(k => {
+  if (k === "moeda") return; // a moeda usa o clique do Draggable
+  OBJS[k].addEventListener("click", () => focar(k));
+  OBJS[k].addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); focar(k); } });
+});
+OBJS.moeda.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); focar("moeda"); } });
+
+/* livro que se folheia */
+const SEQ = [1, 45, 91, 137, 183, "fim"];
+let iPag = 0, virando = false;
+function htmlPagina(n, lado) {
+  if (n === 0) return `<div class="pagina guarda"><span class="mono" data-mono>${CONFIG.nome.charAt(0).toUpperCase()}</span><span>Exemplar do clube</span></div>`;
+  const cab = `<div class="cab">O Conhecimento do Santo</div>`;
+  if (n === 230) return `<div class="pagina fim">${cab}<div class="txt" style="flex:.55"></div><div class="pare">Pare aqui.</div><div class="pn">230</div></div>`;
+  if (n === 231) return `<div class="pagina reservada">${cab}<div class="txt"></div><span class="selo-res">Para o encontro</span><div class="pn">231</div></div>`;
+  return `<div class="pagina">${cab}<div class="txt"></div><div class="pn">${n}</div></div>`;
+}
+function paginas(i) {
+  const v = SEQ[i];
+  if (v === "fim") return { esq: 230, dir: 231 };
+  return { esq: i === 0 ? 0 : v - 1, dir: v };
+}
+function preencher(el, n) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = htmlPagina(n);
+  const p = tmp.firstElementChild;
+  el.className = p.className;
+  el.innerHTML = p.innerHTML;
+}
+function pintar(i) {
+  const { esq, dir } = paginas(i);
+  preencher($("#pagEsq"), esq);
+  preencher($("#pagDir"), dir);
+  $("#livroKit").classList.toggle("no-fim", SEQ[i] === "fim");
+}
+function textoFolhear() { return SEQ[iPag] === "fim" ? "Voltar ao começo" : "Folhear"; }
+function folhear() {
+  if (virando) return;
+  if (foco !== "livro") focar("livro");
+  if (SEQ[iPag] === "fim") { iPag = 0; pintar(0); return; }
+  const atual = paginas(iPag), prox = paginas(iPag + 1);
+  const leaf = $("#folhaVira");
+  preencher($("#viraFrente"), atual.dir);
+  preencher($("#viraVerso"), prox.esq);
+  preencher($("#pagDir"), prox.dir);
+  leaf.style.visibility = "visible";
+  virando = true;
+  gsap.fromTo(leaf, { rotationY: 0 }, { rotationY: -178, duration: REDUZ ? 0.01 : 0.9, ease: "power2.inOut", onComplete: () => {
+    iPag++;
+    pintar(iPag);
+    gsap.set(leaf, { rotationY: 0 });
+    leaf.style.visibility = "hidden";
+    virando = false;
+    const bf = $("#btnFolhear"); if (bf) bf.textContent = textoFolhear();
+  } });
+}
+$("#pagDir").parentElement.addEventListener("click", e => { if (foco === "livro") { e.stopPropagation(); folhear(); const bf = $("#btnFolhear"); if (bf) bf.textContent = textoFolhear(); } });
+pintar(0);
+
+/* moeda que gira com arrasto */
+const moedaCorpo = $("#moedaCorpo");
+// espessura: discos empilhados entre a frente e o verso
+for (let i = 0; i < 12; i++) {
+  const d = document.createElement("div");
+  d.className = "borda";
+  moedaCorpo.insertBefore(d, moedaCorpo.firstChild);
+  gsap.set(d, { z: -5.5 + i, filter: `brightness(${0.75 + (i % 3) * 0.08})` });
+}
+gsap.set(moedaCorpo.querySelector(".frente"), { z: 6.5 });
+gsap.set(moedaCorpo.querySelector(".verso"), { z: -6.5, rotationY: 180 });
+let rotMoeda = -18;
+gsap.set(moedaCorpo, { rotationY: rotMoeda, rotationX: 8 });
+function girarMoeda(delta) {
+  if (foco !== "moeda") focar("moeda");
+  rotMoeda = Math.round((rotMoeda + delta) / 180) * 180;
+  gsap.to(moedaCorpo, { rotationY: rotMoeda, rotationX: 0, duration: REDUZ ? 0.01 : 1.2, ease: "power3.inOut" });
+}
+const proxy = document.createElement("div");
+let rot0 = 0;
+Draggable.create(proxy, {
+  trigger: OBJS.moeda, type: "x", minimumMovement: 4, dragClickables: true,
+  onPress() { rot0 = rotMoeda; gsap.killTweensOf(moedaCorpo); },
+  onDrag() {
+    rotMoeda = rot0 + (this.x - this.startX) * 0.9;
+    gsap.set(moedaCorpo, { rotationY: rotMoeda, rotationX: gsap.utils.clamp(-14, 14, (this.y - this.startY) * -0.1) });
+  },
+  onDragEnd() {
+    if (foco !== "moeda") focar("moeda");
+    const alvo = Math.round(rotMoeda / 180) * 180;
+    rotMoeda = alvo;
+    gsap.to(moedaCorpo, { rotationY: alvo, rotationX: 0, duration: 0.9, ease: "power3.out" });
+  },
+  onClick() { focar("moeda"); }
+});
+
+posicionarKit(foco, false);
+legendaKit(foco);
+let rzKit;
+window.addEventListener("resize", () => { clearTimeout(rzKit); rzKit = setTimeout(() => posicionarKit(foco, false), 120); });
+
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  // os objetos pousam no palco com a rolagem (M21)
+  gsap.from("#palco .obj-in", {
+    y: i => -260 - i * 60, rotation: i => [-12, 9, -6, 16][i], autoAlpha: 0, ease: "power2.out", stagger: 0.12,
+    scrollTrigger: { trigger: "#palco", start: "top 92%", end: "top 30%", scrub: 1 }
+  });
+});
+
+/* ---------- Sala III: a carta (M04, M11, M25) ---------- */
+const env = $("#env");
+let cartaAberta = false, p2Revelada = false, tlCarta = null;
+function montarCarta() {
+  const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.inOut" } });
+  const pecas = ["#env .env-fundo", "#env .env-frente", "#envAba"];
+  tl.to("#lacre", { scale: 1.18, rotation: -12, duration: 0.25, ease: "power2.out" })
+    .to("#lacre", { autoAlpha: 0, scale: 0.6, rotation: 20, y: 30, duration: 0.35 })
+    .to("#lacreDica", { autoAlpha: 0, duration: 0.2 }, "<")
+    .to("#envAba", { rotationX: 180, duration: 0.7 }, "-=0.1")
+    .set("#envAba", { zIndex: 1 })
+    .to("#cartaFolha", { yPercent: -72, duration: 0.8, ease: "power2.out" })
+    .set("#cartaFolha", { zIndex: 5 })
+    .to(pecas, { y: () => env.offsetHeight * 0.55, autoAlpha: 0, duration: 0.8, ease: "power2.in" }, "+=0.05")
+    .to("#cartaFolha", { yPercent: -50, duration: 0.8 }, "<0.1")
+    .to("#cfInf", { rotationX: 0, duration: 0.9, ease: "power3.out" }, "-=0.25");
+  return tl;
+}
+function abrirCarta() {
+  if (cartaAberta) return;
+  cartaAberta = true;
+  tlCarta = tlCarta || montarCarta();
+  if (REDUZ) tlCarta.progress(1); else tlCarta.play();
+  setTimeout(() => $("#revelar2").focus({ preventScroll: true }), REDUZ ? 0 : 2600);
+}
+$("#lacre").addEventListener("click", abrirCarta);
+$("#revelar2").addEventListener("click", () => {
+  if (!p2Revelada) {
+    p2Revelada = true;
+    gsap.to("#p2", { opacity: 1, filter: "blur(0px)", duration: REDUZ ? 0.01 : 1, ease: "power2.out" });
+    $("#cartaEstado").textContent = "As duas perguntas voltam no encontro.";
+    $("#revelar2").textContent = "Fechar a carta";
+  } else {
+    p2Revelada = false; cartaAberta = false;
+    gsap.to("#p2", { opacity: 0, filter: "blur(10px)", duration: 0.3 });
+    $("#cartaEstado").textContent = "Há uma segunda pergunta nesta carta.";
+    $("#revelar2").textContent = "Revelar a segunda pergunta";
+    if (REDUZ) tlCarta.progress(0); else tlCarta.reverse();
+    setTimeout(() => $("#lacre").focus({ preventScroll: true }), REDUZ ? 0 : 1800);
+  }
+});
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  gsap.timeline({ scrollTrigger: { trigger: "#cartaCena", start: "top bottom", end: "bottom top", scrub: 1 } })
+    .fromTo("#halo", { scale: 0.55, rotation: 0, autoAlpha: 0 }, { scale: 1, rotation: 120, autoAlpha: 0.9, ease: "none", duration: 0.5 })
+    .to("#halo", { scale: 1.5, rotation: 220, autoAlpha: 0, ease: "none", duration: 0.5 });
+  gsap.fromTo(env, { y: 70, rotationX: 18, rotationZ: -4 }, { y: -30, rotationX: 0, rotationZ: 1.5, ease: "none",
+    scrollTrigger: { trigger: "#cartaCena", start: "top bottom", end: "center 45%", scrub: 1 } });
+});
+mm.add("(min-width: 761px) and (hover: hover) and (prefers-reduced-motion: no-preference)", () => {
+  const cena = $("#cartaCena");
+  const rx = gsap.quickTo("#cartaFolha", "rotationX", { duration: 0.6, ease: "power3" });
+  const ry = gsap.quickTo("#cartaFolha", "rotationY", { duration: 0.6, ease: "power3" });
+  const mv = e => { if (!cartaAberta) return; const r = cena.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 10); rx(-((e.clientY - r.top) / r.height - 0.5) * 7); };
+  const sai = () => { rx(0); ry(0); };
+  cena.addEventListener("pointermove", mv); cena.addEventListener("pointerleave", sai);
+  return () => { cena.removeEventListener("pointermove", mv); cena.removeEventListener("pointerleave", sai); };
+});
+
+/* ---------- Sala V: o caminho em quatro passos ---------- */
+const passos = $$(".passo");
+if (REDUZ) { passos.forEach(p => p.classList.add("on")); gsap.set("#passosFill", { scaleX: 1 }); }
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  ScrollTrigger.create({ trigger: ".passos", start: "top 82%", end: "bottom 60%", scrub: true,
+    onUpdate: s => { gsap.set("#passosFill", { scaleX: s.progress }); passos.forEach((p, i) => p.classList.toggle("on", s.progress > 0.01 && s.progress >= i / passos.length)); } });
+  gsap.from(".passo", { autoAlpha: 0, y: 24, stagger: 0.12, duration: 0.9, ease: "power2.out",
+    scrollTrigger: { trigger: ".passos", start: "top 85%", once: true } });
+});
+
+/* ---------- Anexo: um mês de leitura ---------- */
+const cal = $("#calendario");
+const fimDia = d => Math.round(230 * d / 28);
+function infoDia(d) {
+  if (d === 30) return { t: "Encontro ao vivo", le: "Páginas 231 a 240, lidas juntas.", ac: "Leitura coletiva das páginas finais com Nikolas e conversa sobre o livro." };
+  if (d === 29) return { t: "Véspera", le: "Nenhuma página nova.", ac: "As páginas finais ficam para o encontro." };
+  const ini = fimDia(d - 1) + 1, fim = fimDia(d);
+  const le = `Páginas ${ini} a ${fim}`;
+  if (d === 1) return { t: "A carta abre o mês", le, ac: "Você lê a pergunta da carta antes da primeira página. Depois, o primeiro trecho." };
+  if (d === 28) return { t: "Página 230: pare aqui", le, ac: "O último trecho termina no marcador." };
+  if (d % 7 === 0) return { t: "Pare e reflita", le, ac: "Reflexão da semana. Quem atrasou retoma com o grupo no trecho de segunda." };
+  return { t: "Um trecho por dia", le, ac: "A leitura do dia chega pelo WhatsApp." };
+}
+for (let d = 1; d <= 30; d++) {
+  if ((d - 1) % 7 === 0 && d < 29) { const s = document.createElement("p"); s.className = "cal-sem"; s.textContent = `Semana ${Math.ceil(d / 7)}`; cal.append(s); }
+  if (d === 29) { const s = document.createElement("p"); s.className = "cal-sem"; s.textContent = "Fechamento"; cal.append(s); }
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "dia"; b.dataset.dia = d;
+  const info = infoDia(d);
+  if (d === 29) b.classList.add("vespera");
+  if (d === 30) b.classList.add("encontro");
+  const pp = d <= 28 ? `pp. ${fimDia(d - 1) + 1}-${fimDia(d)}` : (d === 29 ? "Véspera" : "Encontro ao vivo com Nikolas");
+  b.innerHTML = `<span class="n">${d}</span><span class="pp">${pp}</span>${d % 7 === 0 && d <= 28 ? '<span class="marca-dia" aria-hidden="true"></span>' : ""}`;
+  b.setAttribute("aria-label", `Dia ${d}: ${info.t}`);
+  b.addEventListener("click", () => selecionarDia(d));
+  cal.append(b);
+}
+let atraso = false;
+function selecionarDia(d, msgAtraso) {
+  $$(".dia", cal).forEach(x => { x.classList.toggle("sel", +x.dataset.dia === d); x.setAttribute("aria-pressed", String(+x.dataset.dia === d)); });
+  const i = infoDia(d);
+  $("#dpDia").textContent = d === 30 ? "Dia 30, fim do mês" : `Dia ${d}`;
+  $("#dpTitulo").textContent = msgAtraso ? "Como você volta ao grupo" : i.t;
+  $("#dpLe").textContent = msgAtraso ? `A reflexão de domingo retoma as páginas ${fimDia(7) + 1} a ${fimDia(14)}.` : i.le;
+  $("#dpAcontece").textContent = msgAtraso ? `O grupo está no dia 12 e você parou no dia 6. No domingo, dia 14, você faz a reflexão da semana e, na segunda, retoma no trecho do dia 15 junto com todos.` : i.ac;
+  if (!REDUZ) gsap.fromTo("#diaPainel > *", { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.04, ease: "power2.out" });
+}
+$("#btnAtraso").addEventListener("click", e => {
+  atraso = !atraso;
+  e.currentTarget.setAttribute("aria-pressed", String(atraso));
+  e.currentTarget.textContent = atraso ? "Voltar ao mês normal" : "Simular um atraso";
+  $$(".dia", cal).forEach(x => {
+    const d = +x.dataset.dia;
+    x.classList.toggle("leu", atraso && d <= 6);
+    x.classList.toggle("atrasado", atraso && d >= 7 && d <= 12);
+    x.classList.toggle("voce", atraso && d === 6);
+    x.classList.toggle("grupo", atraso && d === 12);
+    x.classList.toggle("resumo-alvo", atraso && d === 14);
+  });
+  selecionarDia(atraso ? 14 : 1, atraso);
+});
+selecionarDia(1);
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  // o mês passa com a rolagem: os dias se acendem em ordem
+  const dias = $$(".dia", cal);
+  ScrollTrigger.create({ trigger: cal, start: "top 75%", end: "bottom 45%", scrub: true,
+    onUpdate: s => { const n = Math.round(s.progress * 30); dias.forEach((x, i) => x.classList.toggle("passou", i < n)); } });
+  gsap.fromTo("#jornadaFoto", { clipPath: "inset(30% 20% 0% 20% round 999px 999px 8px 8px)" },
+    { clipPath: "inset(0% 0% 0% 0% round 999px 999px 8px 8px)", ease: "none",
+      scrollTrigger: { trigger: "#jornadaFoto", start: "top 95%", end: "top 35%", scrub: 1 } });
+  gsap.fromTo("#jornadaFoto img", { scale: 1.3, yPercent: -6 }, { scale: 1, yPercent: 0, ease: "none",
+      scrollTrigger: { trigger: "#jornadaFoto", start: "top 95%", end: "bottom 20%", scrub: 1 } });
+});
+
+/* ---------- Sala V: o ritual das últimas dez páginas (M22 + arrasto) ---------- */
+const rMain = $("#rMain"), mk = $("#marcadorCtl");
+let pag = 1, msgTrava = 0;
+function textoEstado(p) {
+  if (p < 60) return "Começo da leitura. Um trecho por dia.";
+  if (p < 200) return "Meio do livro.";
+  if (p < 230) return "Quase lá. O marcador espera na página 230.";
+  return "Pare aqui. As dez páginas finais ficam guardadas para o encontro.";
+}
+function setPag(p, origem) {
+  p = Math.round(gsap.utils.clamp(1, 240, p));
+  let travou = false;
+  if (p > 230) { p = 230; travou = true; }
+  pag = p;
+  $("#contNum").textContent = p;
+  gsap.set("#rLidas", { scaleX: p / 230 });
+  if (origem !== "arrasto") { gsap.set(mk, { x: (p - 1) / 229 * rMain.offsetWidth }); if (dragMk) dragMk.update(); }
+  mk.setAttribute("aria-valuenow", p);
+  mk.setAttribute("aria-valuetext", `Página ${p}${p === 230 ? ", ponto de parada" : ""}`);
+  $("#rFinal").classList.toggle("brilha", p === 230);
+  const est = $("#estadoPag");
+  if (travou) {
+    est.textContent = "Travado na 230. As páginas 231 a 240 são lidas juntas, no encontro.";
+    est.classList.add("travou");
+    mk.classList.remove("trava"); void mk.offsetWidth; mk.classList.add("trava");
+    clearTimeout(msgTrava); msgTrava = setTimeout(() => est.classList.remove("travou"), 2600);
+  } else if (!est.classList.contains("travou") || p < 230) {
+    est.classList.remove("travou");
+    est.textContent = textoEstado(p);
+  }
+}
+let dragMk = null;
+dragMk = Draggable.create(mk, {
+  type: "x", bounds: { minX: 0, maxX: rMain.offsetWidth }, dragClickables: true,
+  onDrag() {
+    const w = rMain.offsetWidth;
+    const r = rMain.getBoundingClientRect();
+    if (this.pointerX > r.right + 14) setPag(231, "arrasto");
+    else setPag(1 + this.x / w * 229, "arrasto");
+  },
+  onDragEnd() { setPag(pag); }
+})[0];
+mk.addEventListener("keydown", e => {
+  const m = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
+  if (e.key in m) { e.preventDefault(); setPag(pag === 230 && m[e.key] > 0 ? 231 : pag + m[e.key]); }
+  else if (e.key === "Home") { e.preventDefault(); setPag(1); }
+  else if (e.key === "End") { e.preventDefault(); setPag(240); }
+});
+window.addEventListener("resize", () => { dragMk.applyBounds({ minX: 0, maxX: rMain.offsetWidth }); setPag(pag); });
+setPag(REDUZ ? 230 : 1);
+mm.add("(prefers-reduced-motion: no-preference)", ctx => {
+  ScrollTrigger.create({
+    trigger: "#ritualPin", start: "top top", end: mqMob.matches ? "+=110%" : "+=140%", pin: true, scrub: true,
+    onUpdate: s => setPag(1 + Math.min(1, s.progress / 0.82) * 229)
+  });
+});
+
+/* ---------- Sala VI: o encontro (M10 + M14) ---------- */
+mm.add({ cheio: "(prefers-reduced-motion: no-preference)", mob: "(max-width: 760px)" }, ctx => {
+  if (!ctx.conditions.cheio) return;
+  const mob = ctx.conditions.mob;
+  const tl = gsap.timeline({ scrollTrigger: { trigger: "#encPin", start: "top top", end: mob ? "+=170%" : "+=220%", pin: true, scrub: 1 } });
+  tl.fromTo("#encQuadro", { clipPath: mob ? "inset(30% 18% 30% 18% round 200px 200px 0px 0px)" : "inset(22% 36% 22% 36% round 300px 300px 0px 0px)" },
+              { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)", ease: "power2.inOut", duration: 0.35 })
+    .fromTo("#encQuadro img", { scale: 1.25 }, { scale: 1, ease: "none", duration: 0.35 }, 0)
+    .to("#encQuadro img", { scale: mob ? 2.2 : 2.6, transformOrigin: "52% 58%", ease: "power2.in", duration: 0.45 }, 0.35)
+    .to("#encVeu", { opacity: 0.92, ease: "none", duration: 0.35 }, 0.42)
+    .fromTo("#encLinhas p", { autoAlpha: 0, y: 26, filter: "blur(8px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", stagger: 0.07, duration: 0.12, ease: "power2.out" }, 0.55)
+    .to({}, { duration: 0.1 });
+});
+
+/* ---------- Sala VII: formatos (M19) ---------- */
+const NOMES_PLANO = { digital: "a experiência digital", fisico: "a experiência física" };
+let formato = "fisico";
+const seletor = $("#seletor"), selBtns = $$("#seletor button");
+function moverIndicador() {
+  const b = selBtns.find(x => x.dataset.formato === formato);
+  const a = b.querySelector(".amostra");
+  $("#selInd").style.setProperty("--x", (a.getBoundingClientRect().left - seletor.getBoundingClientRect().left) + "px");
+}
+function escolherFormato(f, animar = true) {
+  if (f === formato && animar) return;
+  formato = f;
+  selBtns.forEach(b => { const on = b.dataset.formato === f; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
+  moverIndicador();
+  $$("#vitrine .cena").forEach(c => c.classList.toggle("ativa", c.dataset.cena === f));
+  $$(".plano").forEach(p => { const on = p.dataset.plano === f; p.classList.toggle("ativo", on); p.inert = !on; p.setAttribute("aria-hidden", String(!on)); });
+  if (animar && !REDUZ) {
+    gsap.fromTo(`.plano[data-plano="${f}"] > *`, { autoAlpha: 0, y: 10, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.62, stagger: 0.05, ease: "power2.out", delay: 0.12 });
+    gsap.from(`#vitrine .cena-${f} .peca`, { y: -60, rotation: i => [-6, 5, -3, 8][i % 4], autoAlpha: 0, duration: 0.83, ease: "power3.out", stagger: 0.07, delay: 0.1 });
+  }
+  $("#resultado").hidden = true;
+}
+selBtns.forEach(b => b.addEventListener("click", () => escolherFormato(b.dataset.formato)));
+seletor.addEventListener("keydown", e => {
+  if (["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown"].includes(e.key)) {
+    e.preventDefault();
+    const nf = formato === "fisico" ? "digital" : "fisico";
+    escolherFormato(nf);
+    selBtns.find(x => x.dataset.formato === nf).focus();
+  }
+});
+$$("[data-escolher]").forEach(btn => btn.addEventListener("click", () => {
+  $("#resTitulo").textContent = `Você escolheu ${NOMES_PLANO[btn.dataset.escolher]}.`;
+  const r = $("#resultado");
+  r.hidden = false;
+  r.focus({ preventScroll: true });
+  if (!REDUZ) gsap.fromTo(r, { autoAlpha: 0, y: 16, filter: "blur(8px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power2.out" });
+  ScrollTrigger.refresh();
+}));
+$("#btnTrocar").addEventListener("click", () => { $("#resultado").hidden = true; ScrollTrigger.refresh(); selBtns.find(x => x.dataset.formato !== formato).focus(); });
+escolherFormato("fisico", false);
+window.addEventListener("resize", moverIndicador);
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  gsap.fromTo("#vitrine", { clipPath: "inset(12% 14% 12% 14% round 300px 300px 30px 30px)" },
+    { clipPath: "inset(0% 0% 0% 0% round 30px 30px 30px 30px)", ease: "none",
+      scrollTrigger: { trigger: "#vitrine", start: "top 95%", end: "top 30%", scrub: 1 } });
+  gsap.from("#vitrine .cena-fisico .peca", { y: i => -200 - i * 50, rotation: i => [-14, 9, -5, 18][i % 4], autoAlpha: 0, stagger: 0.15, ease: "power2.out",
+      scrollTrigger: { trigger: "#vitrine", start: "top 80%", end: "center 55%", scrub: 1 } });
+});
+
+/* ---------- Sala VIII: perguntas frequentes ---------- */
+const FAQ = [
+  ["Preciso já ter o hábito de ler?", "Não. A proposta é justamente ajudar você a construir esse hábito com orientação diária e leituras organizadas."],
+  ["O Nikolas estará nos encontros?", "A proposta da temporada é que Nikolas conduza pessoalmente os três encontros mensais online."],
+  ["Posso participar de qualquer lugar do Brasil?", "Sim. A leitura, os materiais complementares e os encontros online foram pensados para acompanhar você de onde estiver."],
+  ["E se eu perder um encontro ao vivo?", "As gravações serão disponibilizadas na área de membros, para você retomar a jornada no seu ritmo."],
+  ["Qual é a diferença entre os dois planos?", "O plano físico inclui a coleção de livros e o kit da temporada. Os dois formatos compartilham a mesma jornada de leitura e os encontros online."]
+];
+const faq = $("#faq");
+faq.innerHTML = FAQ.map(([q, r], i) => `<div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-r${i}" id="faq-q${i}">${q}<i aria-hidden="true"></i></button></h3><div class="faq-r" id="faq-r${i}" role="region" aria-labelledby="faq-q${i}"><p>${r}</p></div></div>`).join("");
+$$(".faq-q").forEach(b => b.addEventListener("click", () => {
+  const aberto = b.getAttribute("aria-expanded") === "true";
+  const painel = $("#" + b.getAttribute("aria-controls"));
+  b.setAttribute("aria-expanded", String(!aberto));
+  gsap.to(painel, { height: aberto ? 0 : "auto", duration: REDUZ ? 0.01 : 0.6, ease: "power3.inOut", onComplete: () => ScrollTrigger.refresh() });
+}));
+
+/* ---------- Títulos: saem do desfoque (M08) e linhas acendem (M09) ---------- */
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  gsap.set(".titulo-foco", { autoAlpha: 0, filter: "blur(12px)", y: 14 });
+  ScrollTrigger.batch(".titulo-foco", { start: "top 86%", once: true,
+    onEnter: els => gsap.to(els, { autoAlpha: 1, filter: "blur(0px)", y: 0, duration: 1, ease: "power2.out", stagger: 0.12 }) });
+  $$(".titulo .l").forEach(l => gsap.fromTo(l, { opacity: 0.25 }, { opacity: 1, ease: "none",
+    scrollTrigger: { trigger: l, start: "top 88%", end: "top 55%", scrub: true } }));
+  // Cortina final (M28)
+  gsap.from("#rodDentro", { y: -90, autoAlpha: 0.3, ease: "none",
+    scrollTrigger: { trigger: "#conteudo", start: "bottom bottom", end: "bottom 20%", scrub: true } });
+});
+
+/* ---------- Cabeçalho, barra de capítulos e sala atual ---------- */
+const topo = $("#topo"), barra = $("#capitulos"), capInd = $("#capInd");
+let barraVisivel = false;
+function mostrarBarra(on) {
+  if (on === barraVisivel) return;
+  barraVisivel = on;
+  const mob = mqMob.matches;
+  gsap.to(barra, { autoAlpha: on ? 1 : 0, y: on ? 0 : 30, xPercent: mob ? 0 : -50, yPercent: on ? 0 : 100, duration: REDUZ ? 0.01 : 0.4, ease: "power2.out", overwrite: true });
+}
+gsap.set(barra, { xPercent: mqMob.matches ? 0 : -50, yPercent: 100, y: 30, autoAlpha: 0 });
+mqMob.addEventListener("change", () => gsap.set(barra, { xPercent: mqMob.matches ? 0 : -50 }));
+function marcarCapitulo(cap) {
+  $$("#capTrilho a").forEach(a => {
+    const on = a.dataset.cap === cap;
+    a.setAttribute("aria-current", String(on));
+    if (on) { capInd.style.width = a.offsetWidth + "px"; capInd.style.transform = `translateX(${a.offsetLeft}px)`; capInd.style.opacity = 1; }
+  });
+  if (!cap) capInd.style.opacity = 0;
+  barra.classList.toggle("sem-cta", cap === "formatos");
+}
+function iniciarNavegacao() {
+  ScrollTrigger.create({ start: 40, end: "max", onToggle: s => topo.classList.toggle("rolado", s.isActive) });
+  ScrollTrigger.create({ trigger: "#sala-1", start: "top 70%", endTrigger: "#conteudo", end: "bottom 80%", onToggle: s => mostrarBarra(s.isActive) });
+  $$("[data-sala]").forEach(sec => {
+    ScrollTrigger.create({ trigger: sec, start: "top 50%", end: "bottom 50%",
+      onToggle: s => {
+        if (!s.isActive) return;
+        $("#salaAtual").textContent = sec.dataset.sala;
+        marcarCapitulo(sec.dataset.capitulo || null);
+        topo.classList.toggle("escuro", sec.dataset.tema === "escuro");
+      } });
+  });
+  ScrollTrigger.create({ trigger: "#conteudo", start: "bottom 70px", end: "max", onToggle: s => { if (s.isActive) topo.classList.add("escuro"); else topo.classList.remove("escuro"); } });
+  ScrollTrigger.create({ trigger: "#entrada", start: "top top", end: "bottom 50%", onEnterBack: () => { $("#salaAtual").textContent = "Entrada"; marcarCapitulo(null); topo.classList.remove("escuro"); } });
+}
+
+/* ---------- Painel de ensaio ---------- */
+const painel = $("#painel"), ajBtn = $("#ajustarBtn");
+function abrirPainel(on) {
+  painel.hidden = !on;
+  ajBtn.setAttribute("aria-expanded", String(on));
+  if (on) { sincronizarPainel(); $("#inNome").focus(); }
+}
+function sincronizarPainel() {
+  $("#inNome").value = CONFIG.nome;
+  $$("#opSerifa button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.serifa === CONFIG.fontes.serifa)));
+  const pal = Object.keys(PALETAS).find(k => Object.keys(PALETAS[k]).every(c => PALETAS[k][c].toLowerCase() === CONFIG.paleta[c].toLowerCase()));
+  $$("#opPaleta button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.paleta === pal)));
+  $$("[data-cor]").forEach(i => i.value = CONFIG.paleta[i.dataset.cor]);
+}
+function aposMudanca() {
+  aplicarConfig(); sincronizarPainel();
+  pintar(iPag);
+  requestAnimationFrame(() => { posicionarKit(foco, false); moverIndicador(); marcarCapitulo($("#capTrilho a[aria-current='true']")?.dataset.cap || null); ScrollTrigger.refresh(); });
+}
+ajBtn.addEventListener("click", () => abrirPainel(painel.hidden));
+$("#btnFechar").addEventListener("click", () => { abrirPainel(false); ajBtn.focus(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !painel.hidden) { abrirPainel(false); ajBtn.focus(); } });
+$("#inNome").addEventListener("input", e => { CONFIG.nome = e.target.value; aplicarConfig(); pintar(iPag); });
+$("#inNome").addEventListener("change", () => aposMudanca());
+$$("#opSerifa button").forEach(b => b.addEventListener("click", () => { CONFIG.fontes.serifa = b.dataset.serifa; document.fonts.load(`40px "${b.dataset.serifa}"`).finally(aposMudanca); }));
+$$("#opPaleta button").forEach(b => b.addEventListener("click", () => { CONFIG.paleta = { ...PALETAS[b.dataset.paleta] }; aposMudanca(); }));
+$$("[data-cor]").forEach(i => i.addEventListener("input", () => { CONFIG.paleta[i.dataset.cor] = i.value; aplicarConfig(); sincronizarPainel(); }));
+$("#btnBaixar").addEventListener("click", () => {
+  const ini = "/*CONFIG-" + "INICIO*/", fim = "/*CONFIG-" + "FIM*/";
+  const a = DOC_ORIGINAL.indexOf(ini), z = DOC_ORIGINAL.indexOf(fim);
+  const bloco = `${ini}\nconst CONFIG = ${JSON.stringify(CONFIG, null, 2)};\n${fim}`;
+  const html = DOC_ORIGINAL.slice(0, a) + bloco + DOC_ORIGINAL.slice(z + fim.length);
+  const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+  const link = document.createElement("a");
+  const slug = (CONFIG.nome || "clube").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_");
+  link.href = url; link.download = `Clube_C_Museu_${slug}.html`;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  $("#baixarMsg").textContent = "Cópia gerada com as escolhas gravadas no CONFIG. Salve na mesma pasta desta versão para as imagens aparecerem.";
+});
+
+/* ---------- Partida ---------- */
+iniciarNavegacao();
+document.fonts.ready.then(() => {
+  gsap.set(abJanela, { clipPath: clipArco() });
+  entradaInicial();
+  posicionarKit(foco, false);
+  moverIndicador();
+  ScrollTrigger.refresh();
+});
+window.addEventListener("load", () => { ScrollTrigger.refresh(); setPag(pag); });
+</script>
+</body>
+</html>
